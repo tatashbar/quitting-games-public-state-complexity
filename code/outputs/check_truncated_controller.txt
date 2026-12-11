@@ -1,0 +1,13 @@
+$ python3 check_truncated_controller.py
+epsilon=1/1000 delta=1/256000 roles=50 cues=151
+initial_regret_upper=6581948640041e-18 exact_joint=0
+payoff_sup_error_upper=889e-18 terminal_total_variation_exact=1/1125899906842624
+first_role=0:241/700 1:223/700 2:59/175
+max_regret_player=6
+
+$ python3 check_truncated_controller.py --epsilon 1/1000000
+epsilon=1/1000000 delta=1/256000000 roles=81 cues=244
+initial_regret_upper=6582031168e-18 exact_joint=0
+payoff_sup_error_upper=1e-18 terminal_total_variation_exact=1/2417851639229258349412352
+first_role=0:241/700 1:223/700 2:59/175
+max_regret_player=6

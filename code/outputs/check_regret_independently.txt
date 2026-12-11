@@ -1,0 +1,36 @@
+$ python3 check_regret_independently.py
+table: all 4095 coalition payoff vectors equal the table rebuilt from Section 4.1; Never = -1
+target w* = M x* equals the file: 0 0 0 473/700 471/700 114/175 0 0 0 19/56 243/700 439/1400
+H=2 roles, epsilon=1, delta=1/256, cues=7
+  first role law: 241/700 223/700 59/175
+  Never=0 J=0 terminal total variation to x*: 1/4
+  initial payoff sup error: 2.500000e-01 (ceil 250000000000000000e-18)
+  initial regret: 1.723103e-01 (ceil 172310267857142858e-18), largest for player 4
+H=3 roles, epsilon=1, delta=1/256, cues=10
+  first role law: 241/700 223/700 59/175
+  Never=0 J=0 terminal total variation to x*: 1/8
+  initial payoff sup error: 1.250000e-01 (ceil 125000000000000000e-18)
+  initial regret: 9.032390e-02 (ceil 90323899880518016e-18), largest for player 2
+H=4 roles, epsilon=1/10, delta=1/2560, cues=13
+  first role law: 241/700 223/700 59/175
+  Never=0 J=0 terminal total variation to x*: 1/16
+  initial payoff sup error: 6.250000e-02 (ceil 62500000000000000e-18)
+  initial regret: 4.281217e-02 (ceil 42812174358049376e-18), largest for player 5
+H=6 roles, epsilon=1/10, delta=1/2560, cues=19
+  first role law: 241/700 223/700 59/175
+  Never=0 J=0 terminal total variation to x*: 1/64
+  initial payoff sup error: 1.562500e-02 (ceil 15625000000000000e-18)
+  initial regret: 1.080052e-02 (ceil 10800518744076287e-18), largest for player 5
+H=50 roles, epsilon=1/1000, delta=1/256000, cues=151
+  first role law: 241/700 223/700 59/175
+  Never=0 J=0 terminal total variation to x*: 1/1125899906842624
+  initial payoff sup error: 8.881784e-16 (ceil 889e-18)
+  initial regret: 6.581949e-06 (ceil 6581948640041e-18), largest for player 6
+H=81 roles, epsilon=1/1000000, delta=1/256000000, cues=244
+  first role law: 241/700 223/700 59/175
+  Never=0 J=0 terminal total variation to x*: 1/2417851639229258349412352
+  initial payoff sup error: 4.135903e-25 (ceil 1e-18)
+  initial regret: 6.582031e-09 (ceil 6582031168e-18), largest for player 6
+Proposition 2, two states: law {1}:1/2, {1,2}:1/2; truthful payoff (1/2, 1); best deviation values equal them: exact equilibrium
+Proposition 2, one state: on the 16ths grid, p2 > 0 gives regret of player 1 >= mass of {1}; p2 = 0 gives no joint mass
+  at (p1, p2) = (1, 1/2): mass of {1} = 1/2 , regret of player 1 = 1/2

@@ -1,0 +1,4 @@
+$ python3 check_dormant_state_example.py
+PASS: exact 2-cue equilibrium at the target, including dormant guards;
+any convergent 1-cue sequence at this terminal target has liminf regret >= 1/2.
+PASS: signed variant needs a negative dormant bound; all-Wait cannot supply it.

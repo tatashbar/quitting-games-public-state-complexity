@@ -1,0 +1,861 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Public-State Complexity of Targeted Equilibria in Quitting Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{mainprop}[mainthm]{Proposition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Prm}{\mathrm{Pr}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Q}{\mathcal{Q}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Nv}{N^{\mathrm{vis}}}
+\newcommand{\Smat}{\Sigma_{\mathrm{mat}}}
+\newcommand{\Sdif}{\Sigma_{\mathrm{dif}}}
+\newcommand{\Sat}{\Sigma_{\mathrm{at}}}
+\newcommand{\Sdor}{\Sigma_{\mathrm{dor}}}
+\newcommand{\Praw}{P^{\mathrm{raw}}}
+\newcommand{\Rb}{\bar R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Zc}{\mathcal{Z}}
+
+\title{Public-State Complexity of Targeted Equilibria\\ in Quitting Games\thanks{This paper is Part~6 of a series on undiscounted quitting games. Part~1: \emph{A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games}, \href{https://doi.org/10.5281/zenodo.25037246}{doi:10.5281/zenodo.25037246}. Part~2: \emph{Logarithmic-Period Approximation in Tournament Quitting Games}, \href{https://doi.org/10.5281/zenodo.25039623}{doi:10.5281/zenodo.25039623}. Part~3: \emph{Game 201/2: Exact Nonexistence and the Unattained Zero-Regret Infimum}, \href{https://doi.org/10.5281/zenodo.25059070}{doi:10.5281/zenodo.25059070}. Part~4: \emph{Robust Nonattainment of Nash Equilibrium in a Four-Player Quitting Game}, \href{https://doi.org/10.5281/zenodo.25067942}{doi:10.5281/zenodo.25067942}. Part~5: \emph{Exact Nonexistence and Logarithmic Periods in Forked Quitting Games}, \href{https://doi.org/10.5281/zenodo.25072200}{doi:10.5281/zenodo.25072200}. Further parts are in preparation. Each part can be read on its own. The current list of parts, with a link to the repository of each (paper, programs and saved outputs), is at \url{https://github.com/tatashbar/tatashbar/blob/main/REPOSITORIES.md} (section Quitting games).}}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+In a quitting game play ends at the first date at which some players quit, and the set of quitters determines the payoffs. We ask how many states a public signal needs to coordinate the timing of quitting so as to approach a given outcome. The players observe the current state of a finite Markov chain whose transitions do not depend on play; the prescribed quit probabilities depend only on the current state, while deviators may use the whole public history. For games in which never stopping is worse for every player than quitting alone, we characterize, for each number $k$ of states, the pairs of terminal-coalition law and payoff that are limits of such profiles with at most $k$ states and vanishing initial regret; for each $k$ the condition is a finite system of polynomial equations and inequalities. Its states are of three kinds, one reached only after a deviation; in a three-player example every approximating sequence of profiles has a signal state whose hit probability tends to zero. In one rational twelve-player game a specified payoff can be approached with no joint quitting and vanishing initial regret as the number of states grows, but no fixed number suffices once joint quitting must vanish; an infinite-order rotation of continuation laws forces this. For this game and target, if the initial regret, payoff error and probability of joint quitting are at most $\varepsilon$, the least number of states is of order $\log(1/\varepsilon)$, up to constants depending on the table.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quitting games; stochastic games; absorbing games; public signals; correlated equilibrium; approximate equilibrium; finite-state strategies.
+
+\noindent\textbf{JEL codes:} C73, C72, C62.
+
+\section{Introduction}\label{sec:intro}
+
+In a quitting game each of finitely many players chooses at every date to wait or to quit. The game ends at the first date at which a nonempty set of players quits, with rewards that depend on that set; if nobody ever quits, the players receive a fixed vector. There is no discounting. Parts~1 to~5 of this series study independent strategies, in which the players coordinate the timing of quitting only through their own laws of quitting dates. \hyperlink{cite.ss20}{Solan and Solan} (\hyperlink{cite.ss20}{2020}) showed that every quitting game has approximate equilibria when the players observe a public random variable at each date. This paper asks how much state such a public signal needs when the aim is not some approximate equilibrium but a given outcome: a given law of the terminal coalition and a given payoff. A signal with few states may support a profile with small regret and still miss the payoff, or put too much probability on dates at which several players quit together.
+
+\paragraph{The model.} The players observe the current state, or \emph{cue}, of a finite Markov chain whose transitions do not depend on play. A profile prescribes for each cue a vector of quit probabilities, and given the cue the players quit independently. The number $k$ of cues counts all the memory of the prescription: the prescribed play depends on the current cue only, and not on the date or on earlier cues. A deviator may use the date, all past cues and private randomization. We hold $k$ fixed and let the transition matrix and the quit probabilities depend on the tolerance. The regret is measured at the initial date. A signal that randomizes between two observations while the players keep their own record of its history is not a two-state model here. Throughout, never stopping is strictly worse for every player than quitting alone.
+
+\paragraph{The results.} Theorem~\ref{thm:char} characterizes, for each $k$, the pairs $(\mu,w)$ of a law $\mu$ of the terminal coalition and a payoff vector $w$ that are limits of models with at most $k$ cues whose initial regret tends to zero. The condition is the existence of a finite object, a \emph{certificate} with at most $k$ states; for each $k$ it is a finite system of polynomial equations and inequalities. A certificate has three kinds of states. In a \emph{diffuse} state the quit probabilities vanish in the limit and termination is spread over many dates; several cues can merge into one diffuse state. An \emph{atomic} state keeps a positive probability of stopping at one date, and its quit probabilities are kept as they are, because they determine both the coalition at termination and the gain from quitting. A \emph{dormant} state is reached only after a deviation; it serves to deter a player who is supposed to quit for sure from waiting. Conversely, from a certificate we build models with regret of order $\delta$, law error of order $\delta$ and mean duration of order $1/\delta$. Proposition~\ref{prop:offpath} shows that a rarely reached cue can be needed: in a three-player game a law of the terminal coalition is the law of an exact equilibrium of a two-cue model whose second cue is reached only after a deviation, and in every sequence of models with vanishing regret whose laws tend to it some cue has a hit probability tending to zero; in the certificate built from such a sequence in the proof of Theorem~\ref{thm:char}, that cue becomes a dormant state. For the same law and payoff there is also a certificate without dormant states, so the example concerns the cues of approximating models, not the kinds of states of a certificate. A two-player example (Remark~\ref{rem:twoplayer}) shows only that one cue can be too few.
+
+Theorem~\ref{thm:rot} concerns targets with vanishing joint quitting, and shows that for them the number of cues needed is not bounded by a function of the number of players. For one rational twelve-player game and one rational payoff target $w_*$: (1) for no fixed $k$ is there a sequence of $k$-cue models whose initial regret, probability of joint quitting and payoff error all tend to zero; (2) for small $\varepsilon>0$ a model with $O(\log(1/\varepsilon))$ cues has initial regret and payoff error at most $\varepsilon$ and no date at which two players can quit; (3) a model whose initial regret, payoff error and probability of joint quitting are at most $\varepsilon$ has at least $c\log(1/\varepsilon)$ cues, for a constant $c>0$ that depends on the table. So, in this game and for this target, the least number of cues is of order $\log(1/\varepsilon)$, up to constant factors that depend on the table. (4) With twelve players there are rational games and targets for which the least number of cues is finite and as large as we wish. In the twelve-player game the incentives force the continuation laws of the players of one group to move under a rotation of infinite order; a finite set of cues would generate a polygon that is mapped into itself by this rotation, which is impossible. The lower bound of part (3) rests on a bound for the entries of the resolvent of a finite Markov chain at a point of the unit circle (Lemma~\ref{lem:resolvent}).
+
+\paragraph{What is added and what is not.} The public model itself is not new: it is defined, with deviators who use the whole public history, in a public note of \hyperlink{cite.gershuni2026pub}{Gershuni} (\hyperlink{cite.gershuni2026pub}{2026b}), which studies a different question. The conditions on the diffuse states are the complementarity conditions of the absorption paths of \hyperlink{cite.akrs24}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs24}{2024}); for targets without joint quitting and without a bound on the number of states, payoffs of public-signal profiles were related to such paths in a note of \hyperlink{cite.gershuni2026tgt}{Gershuni} (\hyperlink{cite.gershuni2026tgt}{2026c}). A rational rotation of infinite order, with the same trace argument, was used for another purpose in a note of \hyperlink{cite.gershuni2026rot}{Gershuni} (\hyperlink{cite.gershuni2026rot}{2026a}), and the step from an invariant polygon to a contradiction is a consequence of a criterion of \hyperlink{cite.dd46}{Dmitriev and Dynkin} (\hyperlink{cite.dd46}{1946}). A profile with periodic quit probabilities is a public model with a deterministic cyclic transition, and Parts~2 and~5 bound the periods of such profiles by $\log(1/\varepsilon)$ from above and from below, for other games, without a payoff target; neither result implies the other (Section~\ref{sec:lit}). What is added is the characterization for a fixed number of cues (Theorem~\ref{thm:char}), the example of Proposition~\ref{prop:offpath}, and the twelve-player game of Theorem~\ref{thm:rot} with its bounds.
+
+\paragraph{Limits.} The results have the following limits, which are repeated in Section~\ref{sec:limits}. (i) Theorem~\ref{thm:rot} concerns one table and one target, and the approach of a specified payoff with vanishing joint quitting; it says nothing about the existence of approximate equilibria of that game with few cues for other payoffs, and nothing about an untargeted regret. (ii) The prescribed quit probabilities depend only on the current cue of a time-homogeneous finite Markov signal, and the quits at a date are independent given the cue. Nothing is shown for controllers that use the history of the signal without counting it as state, for prescriptions that depend on the date, or for private or correlated recommendations. (iii) Deviations may use the whole public history and private randomization, and the proofs use this. (iv) Only the regret at the initial date is controlled; nothing is claimed at later dates, and no subgame perfection. (v) The class of games is restricted: never stopping must be strictly worse for every player than quitting alone. (vi) Theorem~\ref{thm:char} is an existence condition, for each $k$ an existential real-algebraic one; no algorithm and no complexity bound are given, and the constants of the construction depend on the certificate. (vii) Part~(1) of Theorem~\ref{thm:rot} needs vanishing joint quitting, the constant of part~(3) is not explicit, and part~(4) concerns the limiting problem with vanishing joint quitting. (viii) The remarks of Section~\ref{sec:budgets}, on positive and zero joint budgets and on other rotation angles, are not proved in full. (ix) The results have not yet been peer reviewed.
+
+\paragraph{Organization.} Section~\ref{sec:lit} describes the literature, the earlier parts of the series and the earlier public notes. Section~\ref{sec:model} defines the games, the public models, values and regret, and proves three basic inequalities. Section~\ref{sec:char} defines certificates and proves Theorem~\ref{thm:char} and Proposition~\ref{prop:offpath}. Section~\ref{sec:rot} proves Theorem~\ref{thm:rot}, except part~(3), which is proved in Appendix~\ref{app:lower} with the help of the resolvent bound of Appendix~\ref{app:resolvent}. Section~\ref{sec:budgets} contains remarks that are not proved in full. Section~\ref{sec:code} describes the programs, and Section~\ref{sec:limits} lists what is not claimed.
+
+\section{Related literature and earlier work}\label{sec:lit}
+
+\paragraph{Public signals and devices.} \hyperlink{cite.ss20}{Solan and Solan} (\hyperlink{cite.ss20}{2020}) show that every quitting game has approximate equilibria when the players observe a public random variable at each date, and \hyperlink{cite.ss21}{Solan and Solan} (\hyperlink{cite.ss21}{2021}) extend this to positive recursive general quitting games. \hyperlink{cite.sv02corr}{Solan and Vieille} (\hyperlink{cite.sv02corr}{2002}) show that every stochastic game has a correlated equilibrium payoff with an autonomous device, whose signals depend only on its earlier signals, and that in positive recursive games a stationary device suffices. \hyperlink{cite.sv02pub}{Solan and Vohra} (\hyperlink{cite.sv02pub}{2002}) prove that every absorbing game has a correlated equilibrium payoff. \hyperlink{cite.sst26}{Simon et~al.} (\hyperlink{cite.sst26}{2026}) show how a conditionally atomless filtration, such as the one generated by fair coin flips, can replace an external public device in multiplayer stopping games. These results concern existence. Here the signal has a fixed number of states, the prescribed play depends only on its current state, and we ask which terminal laws and payoffs can be approached. \hyperlink{cite.hin2025}{Hansen et~al.} (\hyperlink{cite.hin2025}{2025}) study zero-sum stochastic games in which strategies have a limited public memory; a number of memory states logarithmic in the number of stages suffices for uniform $\varepsilon$-optimality, and a bounded public memory does not suffice in the Big Match. Their memory belongs to the strategy of a player in a zero-sum game; ours is an exogenous signal in a nonzero-sum quitting game with a payoff target.
+
+\paragraph{Absorption paths.} \hyperlink{cite.sv01}{Solan and Vieille} (\hyperlink{cite.sv01}{2001}) study the dynamics of continuation payoffs in quitting games, and \hyperlink{cite.sv02}{Solan and Vieille} (\hyperlink{cite.sv02}{2003}) show that a four-player quitting game can require a periodic rather than a stationary equilibrium. Our limiting objects are those of the absorption paths of \hyperlink{cite.akrs24}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs24}{2024}), which are indexed by the accumulated probability of absorption and separate discrete termination from diffuse quitting activity; \hyperlink{cite.akrs26}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs26}{2026}) characterize a subset of subgame-perfect equilibrium payoffs through such paths. The diffuse states of our certificates satisfy the complementarity conditions of these paths, $v_i\ge0$ and $z_iv_i=0$, and with a zero joint budget only such states remain (Section~\ref{sec:reduction}). The characterization of Theorem~\ref{thm:char} adds a fixed state budget, the complete terminal law and the dormant states that are used only after a deviation.
+
+\paragraph{Stochastic matrices.} The obstruction of Section~\ref{sec:rot} rests on two classical facts: a complex number $\lambda$ is an eigenvalue of a stochastic matrix of order $k$ if and only if multiplication by $\lambda$ maps some polygon with at most $k$ vertices, other than the single point $0$, into itself (\hyperlink{cite.dd46}{Dmitriev and Dynkin}, \hyperlink{cite.dd46}{1946}), in the form stated by \hyperlink{cite.vg2026}{Verbeken and Ginis} (\hyperlink{cite.vg2026}{2026}); and the eigenvalues of modulus one of a stochastic matrix are roots of unity. We give a direct proof of the step we need. The quantitative behaviour of the region of eigenvalues near the unit circle is studied by \hyperlink{cite.vg2026}{Verbeken and Ginis} (\hyperlink{cite.vg2026}{2026}); the entrywise resolvent bound of Lemma~\ref{lem:resolvent} is what our lower bound uses, and we do not know whether it follows from their results.
+
+\paragraph{Earlier public notes.} The public repository elazarg/UniformEquilibrium of E.~Gershuni contains, besides a development in the proof assistant Lean, written notes on quitting games. Three of them are related to this paper. Section~13 of the note \nolinkurl{math/notes/CODEX_EMMY_BOX__OBJECTIVES_AND_GLOBAL_SELECTION.md}, first present at commit 16121a7 of 11 October 2026 (\hyperlink{cite.gershuni2026pub}{Gershuni}, \hyperlink{cite.gershuni2026pub}{2026b}), defines the public model of this paper: a finite exogenous public state whose transitions do not depend on play, independent quits whose probabilities depend on the current state, and a deviator who may use the whole public history. It shows that when the state regenerates quickly relative to the total quit probability per date, the public profile can be replaced by private stationary clocks at a small cost, and that on a class of tables no family of such public profiles has both vanishing regret and fast regeneration. It does not count states. The note \nolinkurl{math/notes/ASTRA_CONSENSUS_PAYOFF__COMMON_PUBLIC_AND_PRIVATE_TARGETS_ON_SINGLETON_MATRICES.md}, at commit e4619e8 of 29 November 2026 (\hyperlink{cite.gershuni2026tgt}{Gershuni}, \hyperlink{cite.gershuni2026tgt}{2026c}), studies, for four players and fixed rewards for quitting alone, the payoffs that are limits of public-signal equilibria with at most one possible quitter at each live public history, and relates them to continuous paths along which single players quit, with nonnegative continuation values and zero value for a quitting player. These are the conditions of our diffuse states, without a bound on the number of states, and the reduction of Section~\ref{sec:reduction} is a finite-state version of such paths. The note \nolinkurl{math/formalized/FIN4_BALLISTIC_NORMALIZED_FLOW_OMEGA_CHAIN_AND_SELECTED_CHAIN_NO_GO.md}, at commit 61bf457 of 2 October 2026, with the Lean file \nolinkurl{MathUE/Topology/ThreeFourFifthsRotation.lean} (first commit 94ab5cb, 28 August 2026) (\hyperlink{cite.gershuni2026rot}{Gershuni}, \hyperlink{cite.gershuni2026rot}{2026a}), uses the rational rotation with entries $3/5$ and $4/5$, proves that it has infinite order by the argument on its trace that we also use, and combines it with a geometric tail of ratio $\frac12$ to obtain an aperiodic orbit of a normalized flow relation; it states that this is not an actual quitting ray. This is an earlier use of the device of Section~\ref{sec:rot}, for a different purpose. None of these notes states a result on the number of states. We have not verified their proofs, and no proof of this paper uses them.
+
+\paragraph{Earlier parts of this series.} Parts~1, 3, 4 and~5 (\hyperlink{cite.atashbar2026a}{Atashbar}, \hyperlink{cite.atashbar2026a}{2026a}, \hyperlink{cite.atashbar2026c}{2026c}, \hyperlink{cite.atashbar2026d}{2026d}, \hyperlink{cite.atashbar2026e}{2026e}) treat independent strategies without public signals; unlike them, the players here observe a public signal. A profile whose quit probabilities are periodic with period $m$ is a public model with $m$ cues and a deterministic cyclic transition. \hyperlink{cite.atashbar2026b}{Atashbar} (\hyperlink{cite.atashbar2026b}{2026b}) (Part~2) constructs, on tables near tournament tables that contain a suitable triangle of players, periodic profiles with regret $\varepsilon$ and period of order $\log(1/\varepsilon)$, with one active player per date and hence without joint quitting, and \hyperlink{cite.atashbar2026e}{Atashbar} (\hyperlink{cite.atashbar2026e}{2026e}) (Part~5) proves that on its class of forked tables every periodic profile with initial regret $\varepsilon$ has period at least of order $\log(1/\varepsilon)$. Those bounds have no payoff target and a deterministic clock; the bounds of Theorem~\ref{thm:rot} concern a payoff target, a bound on joint quitting and clocks with arbitrary Markov transitions, on a different game. Neither result implies the other. The comparison argument of Lemma~\ref{lem:comparison} is of the same kind as the bound of the regret by one-date gains in Part~5. Part~7 of the series, in preparation, is related as follows. Both papers ask how much memory is needed to coordinate the timing of quitting. Here all players observe an exogenous public Markov signal whose transitions do not depend on play, prescriptions depend only on its current state, and we count the states it needs to approach a given terminal law and payoff. In Part~7 there is no public signal: restricted players carry hidden finite-state stopping clocks, all other players and all deviations are unrestricted, and the question is which players can be restricted together and how many states the others then need. The two papers share the normalization, the bound on the probability of never stopping, the one-date loss inequality and the use of absorption paths, which are standard; their games, obstructions and rates are different.
+
+\paragraph{What this paper adds.} It adds the characterization of the pairs of terminal law and payoff that can be approached with a fixed number of cues (Theorem~\ref{thm:char}), with the dormant states, and the example of Proposition~\ref{prop:offpath}, in which every approximating sequence has a cue whose hit probability tends to zero, and a game and a target for which the number of cues needed is unbounded and of order $\log(1/\varepsilon)$ (Theorem~\ref{thm:rot}). It does not add the public model, which is that of \hyperlink{cite.gershuni2026pub}{Gershuni} (\hyperlink{cite.gershuni2026pub}{2026b}), the complementarity conditions of diffuse states, which are those of \hyperlink{cite.akrs24}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs24}{2024}), the rotation device, used earlier by \hyperlink{cite.gershuni2026rot}{Gershuni} (\hyperlink{cite.gershuni2026rot}{2026a}), or the existence of approximate equilibria with public signals, which is due to \hyperlink{cite.ss20}{Solan and Solan} (\hyperlink{cite.ss20}{2020}).
+
+\section{Model}\label{sec:model}
+
+\paragraph{Games.} There are $n\ge2$ players, $[n]=\{1,\dots,n\}$. At each date $t=0,1,2,\dots$ every player chooses Wait or Quit. If the set $A$ of players who quit at date $t$ is nonempty, the game ends and player $i$ receives $R_i(A)$; if nobody ever quits, player $i$ receives $N_i$. Subtracting a constant from all payoffs of one player changes no incentive, and we subtract the reward for quitting alone, so $R_i(\{i\})=0$ for every $i$. We assume throughout
+\begin{equation}\label{eq:neverneg}
+ N_i<0\qquad\text{for every player }i .
+\end{equation}
+This is an assumption on the game, not a normalization: never stopping is strictly worse for each player than quitting alone. Let $\Rb$ be the largest absolute value of a payoff $R_i(A)$ or $N_i$, and $M_{ij}=R_i(\{j\})$ the reward of $i$ when $j$ quits alone; $M$ has zero diagonal, and its column $j$ is the vector $R(\{j\})$.
+
+\paragraph{Coalition probabilities.} For $p\in[0,1]^n$ and $A\subseteq[n]$ let $c_A(p)=\prod_{j\in A}p_j\prod_{j\notin A}(1-p_j)$, the probability that exactly the players of $A$ quit when each player $j$ quits independently with probability $p_j$, and $h(p)=1-c_\varnothing(p)$. For a player $i$ and $A\subseteq[n]\setminus\{i\}$ let $c^{(-i)}_A(p)$ be the same probability computed for the opponents of $i$ only, and $h_{-i}(p)=1-c^{(-i)}_\varnothing(p)$. For a stochastic row $\rho$ on a finite set and a function $u$ from that set to $\R^n$ put
+\begin{equation}\label{eq:QW}
+ \begin{aligned}
+ \Q_i(p)&=\sum_{A\subseteq[n]\setminus\{i\}}c^{(-i)}_A(p)\,R_i(A\cup\{i\}),\\
+ \W_i(p,\rho;u)&=\sum_{\varnothing\ne A\subseteq[n]\setminus\{i\}}c^{(-i)}_A(p)\,R_i(A)+c^{(-i)}_\varnothing(p)\sum_t\rho_t\,u_i(t).
+ \end{aligned}
+\end{equation}
+Thus $\Q_i$ is the expected payoff of $i$ if it quits now while the others quit independently with the probabilities $p_j$, and $\W_i$ is its expected payoff if it waits now and receives $u_i(t)$ when everybody waits and the next state is $t$, drawn from $\rho$. Both are polynomials in $p$, and $\W_i$ is linear in $\rho$ and in $u$.
+
+\paragraph{Public models.} A public model with cue set $S$, $|S|\le k$, consists of an initial distribution $\pi$ on $S$, a stochastic matrix $P^0$ on $S$, and quit probabilities $p(s)=(p_1(s),\dots,p_n(s))\in[0,1]^n$ for $s\in S$. At each date $t$ a cue $s_t$ is publicly observed, with $s_0\sim\pi$ and $s_{t+1}\sim P^0_{s_t\cdot}$, independently of play; then each player $j$ quits with probability $p_j(s_t)$, independently of the other players and of the past. Since every action profile other than all-Wait ends the game, letting the transition depend on actions would not enlarge this class. The prescribed play depends on the current cue only, not on the date or on earlier cues. A strategy of player $i$ may depend on the date, on all past cues and on private randomization. A date is \emph{live} if the game has not ended before it. We write $H_s$ for the probability that $s$ is the cue at some live date (the \emph{hit probability} of $s$), $\Nv_s\in[0,\infty]$ for the expected number of live dates with cue $s$, $\mu_A$ for the probability that the game ends with the coalition $A$, and $\Prm(\mathrm{Never})$ for the probability that it never ends. The \emph{terminal law} is $\mu=(\mu_A)_{A\ne\varnothing}$, and $J(\mu)=\sum_{|A|\ge2}\mu_A$ is the probability of \emph{joint quitting}.
+
+Let $V_i(s)$ be the expected payoff of $i$ when all follow the prescription from a live date with cue $s$, and $U_i(s)$ the supremum of the expected payoff of $i$ over her strategies when the others follow the prescription from such a date; by the Markov property neither depends on the date or on the earlier history. The \emph{initial regret} of the model is
+\[
+ \varepsilon=\max_i\ \sum_s\pi_s\,\bigl(U_i(s)-V_i(s)\bigr);
+\]
+nothing is required at later dates. The \emph{initial payoff} is $w=\sum_s\pi_sV(s)$. Against opponents who follow the prescription, $U_i$ is the value of an optimal stopping problem whose state is the current cue, and by dynamic programming
+\begin{equation}\label{eq:bellman}
+ U_i(s)=\max\bigl\{\Q_i(p(s)),\ \W_i(p(s),P^0_{s\cdot};U)\bigr\}\qquad(s\in S),
+\end{equation}
+while the truthful values satisfy $V_i(s)=p_i(s)\Q_i(p(s))+(1-p_i(s))\W_i(p(s),P^0_{s\cdot};V)$. All values lie in $[-\Rb,\Rb]$.
+
+A pair $(\mu,w)$ of a law on nonempty coalitions and a vector $w\in\R^n$ is a \emph{$k$-limit} if there is a sequence of public models with at most $k$ cues whose initial regret tends to zero, whose terminal laws tend to $\mu$ and whose initial payoffs tend to $w$. The transition matrices and quit probabilities may vary along the sequence; only the number of cues is bounded.
+
+\begin{lemma}[Three basic inequalities]\label{lem:basic}
+Let a public model have initial regret $\varepsilon$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=3pt]
+\item $\Prm(\mathrm{Never})\le\varepsilon/|N_i|$ for every player $i$;
+\item $H_s\,(U_i(s)-V_i(s))\le\varepsilon$ for every player $i$ and cue $s$;
+\item $\sum_s\Nv_s\,p_i(s)\,\bigl(U_i(s)-\Q_i(p(s))\bigr)\le\varepsilon$ for every player $i$; all terms are nonnegative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Fix $T$ and let player $i$ follow the prescription before date $T$ and quit at date $T$ if the game is live. On a path on which nobody ever quits, the opponents wait at $T$, so $i$ quits alone and receives $R_i(\{i\})=0$ instead of $N_i$. Every other path whose payoff changes is live at $T$ and ends at a finite date $\ge T$, and its payoff changes by at most $2\Rb$. Since the deviation gains at most $\varepsilon$, $|N_i|\Prm(\mathrm{Never})\le\varepsilon+2\Rb\,\Prm(T\le\text{end}<\infty)$, and the last probability tends to zero as $T\to\infty$.
+
+(b) Let $i$ follow the prescription until the first live date with cue $s$ and then a strategy whose payoff from there is within $\eta$ of $U_i(s)$. The payoff changes only after that date, so the gain is at least $H_s(U_i(s)-V_i(s))-\eta$; it is at most $\varepsilon$, for every $\eta>0$.
+
+(c) Let $L_i(s)=U_i(s)-p_i(s)\Q_i(p(s))-(1-p_i(s))\W_i(p(s),P^0_{s\cdot};U)$. By \eqref{eq:bellman}, $U_i(s)$ is at least both $\Q_i$ and $\W_i(\cdot;U)$, so $L_i(s)\ge p_i(s)\,(U_i(s)-\Q_i(p(s)))\ge0$. Subtracting the equation for $V_i$ and using $(1-p_i)c^{(-i)}_\varnothing=c_\varnothing$,
+\[
+ U_i(s)-V_i(s)=L_i(s)+c_\varnothing(p(s))\sum_tP^0_{st}\,(U_i-V_i)(t).
+\]
+Iterating this identity along the prescribed play for $T$ dates and dropping the nonnegative remainder $\E[(U_i-V_i)(s_T);\,T\text{ live}]$ gives $\E\sum_{t<T}L_i(s_t)\mathbf 1\{t\text{ live}\}\le\sum_s\pi_s(U_i-V_i)(s)\le\varepsilon$. Letting $T\to\infty$, $\sum_s\Nv_sL_i(s)\le\varepsilon$.
+\end{proof}
+
+In (c), $\Nv_s\,p_i(s)$ is the probability that $i$ quits at a date with cue $s$, so it is at most one even if $\Nv_s$ is infinite.
+
+\section{A characterization for a fixed number of cues}\label{sec:char}
+
+\subsection{Certificates and the theorem}
+
+\begin{definition}[Certificate]\label{def:cert}
+A \emph{certificate with at most $k$ states} consists of a finite set $\Sigma=\Smat\cup\Sdor$ of at most $k$ states, divided into \emph{material} and \emph{dormant} states, a division $\Smat=\Sdif\cup\Sat$ of the material states into \emph{diffuse} and \emph{atomic} states, and the following data. Each material state $s$ has a kill rate $r_s\in(0,1]$, a probability law $\xi_s=(\xi_{s,A})_{A\ne\varnothing}$ on nonempty coalitions, a stochastic row $P_s$ on $\Smat$ and a value $v(s)\in\R^n$, such that
+\begin{equation}\label{eq:macro}
+ v(s)=r_s\sum_{A\ne\varnothing}\xi_{s,A}R(A)+(1-r_s)\sum_{t\in\Smat}P_{st}\,v(t).
+\end{equation}
+Each dormant state $d$ has a benchmark $u(d)\in\R^n$, and we put $u(s)=v(s)$ for material $s$; so $u$ is defined on $\Sigma$.
+\begin{description}[leftmargin=1.2em,itemsep=2pt,topsep=3pt]
+\item[(D) Diffuse states.] There is a probability vector $z_s$ on $[n]$ with $\xi_{s,\{i\}}=z_{s,i}$ for every $i$ (so $\xi_s$ gives no weight to coalitions of two or more players), and $v_i(s)\ge0$ and $z_{s,i}v_i(s)=0$ for every $i$.
+\item[(A) Atomic states.] There is $p(s)\in[0,1]^n$ with $h_s:=h(p(s))>0$, $r_s=h_s$ and $\xi_{s,A}=c_A(p(s))/h_s$. The \emph{raw row} $\Praw_s$ is $P_s$ if $h_s<1$; if $h_s=1$ it is a stochastic row on $\Sigma$, material and dormant states. For every player $i$,
+\[
+ v_i(s)\ge\Q_i(p(s)),\qquad v_i(s)\ge\W_i(p(s),\Praw_s;u).
+\]
+\item[(O) Dormant states.] Each dormant $d$ has $p(d)\in[0,1]^n$ and a stochastic row $\Praw_d$ on $\Sigma$, and for every player $i$
+\[
+ u_i(d)\ge\Q_i(p(d)),\qquad u_i(d)\ge\W_i(p(d),\Praw_d;u).
+\]
+There is no requirement that $u(d)$ be the value of the prescribed play at $d$, or that it be nonnegative.
+\end{description}
+Let $\nu$ be a probability vector on $\Smat$. Since every row of $\diag(1-r)P$ sums to $1-r_s<1$, there is a unique row vector $\omega$ with
+\begin{equation}\label{eq:occupation}
+ \omega=\nu+\omega\,\diag(1-r)\,P,
+\end{equation}
+the expected numbers of visits of the \emph{macro chain} that starts from $\nu$, ends at $s$ with probability $r_s$ and otherwise moves according to $P_s$. The certificate is a \emph{certificate for} $(\mu,w)$ if
+\begin{equation}\label{eq:targets}
+ \mu_A=\sum_{s\in\Smat}\omega_s\,r_s\,\xi_{s,A}\quad(A\ne\varnothing),\qquad w=\sum_{s\in\Smat}\nu_s\,v(s).
+\end{equation}
+\end{definition}
+
+Equation \eqref{eq:macro} says that $v(s)$ is the payoff of the macro chain started at $s$, so $v$ is determined by $r$, $\xi$ and $P$, and $\mu$ in \eqref{eq:targets} is a probability law. When $r_s=1$ the row $P_s$ plays no role. The raw row of an atom with $h_s=1$ is used only when every player waits, which under the prescription has probability zero; it is the place where dormant states enter.
+
+\begin{mainthm}[Characterization for a fixed number of cues]\label{thm:char}
+Assume \eqref{eq:neverneg} and fix $k\ge1$. A law $\mu$ on nonempty coalitions and a vector $w\in\R^n$ form a $k$-limit if and only if there is a certificate for $(\mu,w)$ with at most $k$ states. Moreover, for every certificate there are $C,\delta_0>0$ such that for $0<\delta<\delta_0$ there is a public model with one cue for each state of the certificate in which $U_i(s)-V_i(s)\le C\delta$ for every player $i$ and every material cue $s$, the terminal law differs from $\mu$ by at most $C\delta$ in total variation, the initial payoff differs from $w$ by at most $C\delta$, and the expected duration of the game is at most $C/\delta$.
+\end{mainthm}
+
+For fixed $k$ the existence of a certificate for $(\mu,w)$ is an existential statement about real numbers: one enumerates the divisions of at most $k$ states into the three kinds, the unknowns are the kill rates, laws, rows, values, quit probabilities and benchmarks, and after the positive denominators $h_s$ are cleared all conditions are polynomial equations and inequalities. We claim no algorithm and no bound on the complexity of deciding them. The constants $C$ and $\delta_0$ depend on the certificate.
+
+\subsection{Proof of Theorem~\ref{thm:char}: necessity}\label{sec:necessity}
+
+Let a sequence of public models on a cue set $S$, $|S|\le k$, have initial regret $\varepsilon\to0$, terminal laws tending to $\mu$ and initial payoffs tending to $w$; we suppress the index of the sequence and write $o(1)$ for quantities that tend to zero along it. By Lemma~\ref{lem:basic}(a), $\Prm(\mathrm{Never})\to0$. Let $m_s=\Nv_sh_s$ be the probability that the game ends at a date with cue $s$ (the \emph{terminal mass} of $s$), where $h_s=h(p(s))$, and for $s\ne t$ let
+\[
+ F_{st}=\Nv_s\,(1-h_s)\,P^0_{st},
+\]
+the expected number of live transitions from $s$ to $t$, that is, of live dates with cue $s$ at which nobody quits and after which the cue is $t$. Passing to a subsequence we assume that $\pi$, $p$, $P^0$, $H$, $m$, $V$, $U$, the terminal laws $\Nv_sc_A(p(s))$ of the single cues and the laws of the first material landing defined below converge, and that $\Nv_s$ and $F_{st}$ converge in $[0,\infty]$. A cue $s$ is \emph{substantial}, $s\in S^+$, if $\lim H_s>0$, and \emph{weak}, $s\in S^0$, otherwise.
+
+\begin{lemma}[Crossings]\label{lem:cross}
+\textup{(a)} For $s\in S^+$, eventually $\Nv_s=H_s/(1-\varrho_s)<\infty$, where $\varrho_s$ is the probability that the cue is $s$ again at a later live date when it is $s$ at a live date. \textup{(b)} For $s\ne t$ with $H_s>0$ and $\Nv_s<\infty$, $H_t\ge H_sF_{st}/(H_s+F_{st})$. \textup{(c)} $F_{st}\to0$ for $s\in S^+$ and $t\in S^0$; the expected number of live transitions from $S^0$ to $S^+$ tends to zero; and $\pi_t,m_t\to0$ for $t\in S^0$.
+\end{lemma}
+
+\begin{proof}
+(a) The number of live dates with cue $s$ is geometric after the first one, so $\Nv_s=H_s/(1-\varrho_s)$. If $\varrho_s=1$, the game never ends once $s$ is hit, so $\Prm(\mathrm{Never})\ge H_s$, which is impossible for large indices since $\Prm(\mathrm{Never})\to0$.
+(b) Starting from a live date with cue $s$, cut the play into \emph{trials} that end at the next live date with cue $s$, or when the game ends, or never. Let $q$ be the probability that a trial meets $t$ and $\varrho'\le q$ the probability that it meets $t$ and then returns to $s$. A trial either returns to $s$ without meeting $t$ (probability $\varrho_s-\varrho'$), or meets $t$ (probability $q$), or does neither; the trials are independent, so
+\[
+ \Prm_s(\text{hit }t)=\frac{q}{1-\varrho_s+\varrho'}\ \ge\ \frac{x}{1+x},\qquad x=\frac{q}{1-\varrho_s}.
+\]
+Since a trial meets $t$ at least when nobody quits at its first date and the next cue is $t$, $q\ge(1-h_s)P^0_{st}$ and $x\ge F_{st}/H_s$ by (a). As $x/(1+x)$ increases, $H_t\ge H_s\Prm_s(\text{hit }t)\ge H_sF_{st}/(H_s+F_{st})$.
+(c) The first claim follows from (b), since $\lim H_s>0$ and $H_t\to0$. On every path, the number of live transitions from $S^0$ to $S^+$ is at most the number from $S^+$ to $S^0$ plus one if $s_0\in S^0$; taking expectations, it is at most $\sum_{s\in S^+,t\in S^0}F_{st}+\pi(S^0)\to0$. Finally $\pi_t\le H_t$ and $m_t\le H_t$.
+\end{proof}
+
+For $x\in S^+$ and large indices all terms of the \emph{balance}
+\begin{equation}\label{eq:balance}
+ m_x+\sum_{y\ne x}F_{xy}=\pi_x+\sum_{y\ne x}F_{yx}
+\end{equation}
+are finite, and both sides equal $\Nv_x$ minus the expected number of live transitions from $x$ to $x$: a live date with cue $x$ either ends the game or is followed by a transition, and it is either the initial date or preceded by one. Let $E^\infty=\{(s,t):s\ne t\in S^+,\ F_{st}\to\infty\}$, and call the strongly connected components of the directed graph $(S^+,E^\infty)$ \emph{components}; a component may consist of a single cue.
+
+\begin{lemma}[Components]\label{lem:comp}
+\textup{(a)} Every edge of $E^\infty$ joins two cues of the same component. \textup{(b)} If $(s,t)\in E^\infty$, then $\Prm_s(\text{hit }t)\to1$ and $V(s)-V(t)\to0$; hence $V$ has a common limit $v(K)$ on each component $K$. \textup{(c)} $U(s)-V(s)\to0$ for $s\in S^+$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $(s,t)\in E^\infty$ and let $A$ be the set of cues reachable from $t$ along edges of $E^\infty$. If $s\notin A$, sum \eqref{eq:balance} over $x\in A$; the transitions inside $A$ appear on both sides and cancel, since all terms are finite. The left side becomes $m(A)$ plus the flow from $A$ to its complement, which stays bounded: no edge of $E^\infty$ leaves $A$, and flows into $S^0$ vanish by Lemma~\ref{lem:cross}(c). The right side is at least $F_{st}\to\infty$. Hence $s\in A$, and $s$ and $t$ lie in one component.
+(b) By the proof of Lemma~\ref{lem:cross}(b), $\Prm_s(\text{hit }t)\ge x/(1+x)$ with $x\ge F_{st}/H_s\to\infty$. Moreover $V_i(s)=\E_s[\text{payoff};\,t\text{ not hit}]+\Prm_s(\text{hit }t)V_i(t)$, so $|V_i(s)-V_i(t)|\le2\Rb\,\Prm_s(t\text{ not hit})\to0$.
+(c) Lemma~\ref{lem:basic}(b) with $\lim H_s>0$.
+\end{proof}
+
+\paragraph{The equation of a component.} For $s\in S^+$ multiply the truthful equation $V(s)=\sum_{A\ne\varnothing}c_A(p(s))R(A)+c_\varnothing(p(s))\sum_tP^0_{st}V(t)$ by $\Nv_s$ and use $\Nv_s(1-c_\varnothing(p(s))P^0_{ss})=m_s+\sum_{t\ne s}F_{st}$:
+\begin{equation}\label{eq:valueflow}
+ \sum_{A\ne\varnothing}\Nv_sc_A(p(s))\bigl(R(A)-V(s)\bigr)+\sum_{t\ne s}F_{st}\bigl(V(t)-V(s)\bigr)=0 .
+\end{equation}
+Sum over a component $K$. The internal part $\sum_{s,t\in K,\,s\ne t}F_{st}(V(t)-V(s))$ equals $\sum_{s\in K}V(s)\iota_s$ with $\iota_s=\sum_{t\in K}(F_{ts}-F_{st})$, and by \eqref{eq:balance} $\iota_s=m_s+F(s\to K^c)-\pi_s-F(K^c\to s)$, where $K^c=S\setminus K$. By Lemma~\ref{lem:comp}(a) and Lemma~\ref{lem:cross}(c) the $\iota_s$ are bounded, and they sum to zero, so the internal part equals $\sum_{s\in K}(V(s)-v(K))\iota_s\to0$. The flows between $K$ and $S^0$ vanish and multiply bounded values. Writing $m_K=\sum_{s\in K}m_s$, $F(K\to t)=\sum_{s\in K}F_{st}$, $\pi_K=\sum_{s\in K}\pi_s$ and $K'=S^+\setminus K$, we get
+\begin{gather}
+ m_K+\sum_{t\in K'}F(K\to t)=\pi_K+\sum_{t\in K'}F(t\to K)+o(1),\label{eq:compbal}\\
+ \sum_{s\in K,\,A\ne\varnothing}\Nv_sc_A(p(s))\bigl(R(A)-v(K)\bigr)+\sum_{t\in K'}F(K\to t)\bigl(V(t)-v(K)\bigr)\to0.\label{eq:compval}
+\end{gather}
+
+\paragraph{Types of components.} If $h_s\to h>0$ for a cue $s\in S^+$, then $\Nv_s=m_s/h_s\le1/h_s$ is bounded, so no edge of $E^\infty$ leaves $s$ and $\{s\}$ is a component; $\lim m_s\ge\lim H_sh>0$, the terminal law at $s$ conditional on ending there tends to $c_A(p)/h$ with $p=\lim p(s)$, and if $h<1$ every $t$ with $\lim P^0_{st}>0$ is substantial, because $H_t\ge H_s(1-h_s)P^0_{st}$. These components are the \emph{atoms}. In every other component all quit probabilities tend to zero: a single cue that is not an atom has $h_s\to0$, and in a component with two or more cues every cue $s$ has an edge of $E^\infty$ leaving it, so $\Nv_s\to\infty$ and $h_s\le1/\Nv_s\to0$. In such a component the probability that the game ends at a date with cue $s$ with two or more quitters is at most $\Nv_s\sum_{i<j}p_i(s)p_j(s)\le\Nv_s\,n^2h_s^2/2=n^2m_sh_s/2\to0$, because $p_i(s)\le h_s$. Components that are not atoms and have $\lim m_K>0$ are \emph{diffuse}; components with $\lim m_K=0$ are \emph{zero-terminal}, and $\Zc$ denotes the union of their cues. Atoms and diffuse components are \emph{material}.
+
+\paragraph{Landing laws.} For $t\in\Zc$ let $\lambda_t(L)$ be the limit of the probability that, from a live date with cue $t$, the first material component met is $L$. Since $t$ is substantial, the probability from $t$ of ending in $\Zc$, of moving to $S^0$ or of never ending is at most the corresponding unconditional probability divided by $H_t$, so it tends to zero by Lemma~\ref{lem:cross}(c), $\lim m_{\Zc}=0$ and Lemma~\ref{lem:basic}(a). Hence $\lambda_t$ is a probability law on material components, and by the strong Markov property and Lemma~\ref{lem:comp}(c)
+\begin{equation}\label{eq:landing}
+ \lim V(t)=\lim U(t)=\sum_L\lambda_t(L)\,v(L)\qquad(t\in\Zc).
+\end{equation}
+
+\paragraph{The macro chain.} For an atom $s$ put also $F_{ss}=\Nv_s(1-h_s)P^0_{ss}$, the expected number of live transitions from $s$ to itself, which is bounded. For material components $K$ and $L$ ($L=K$ allowed) let
+\[
+ \tilde F_{KL}=\lim\Bigl(F(K\to L)\,\mathbf 1\{K\ne L\text{ or }K\text{ is an atom}\}+\sum_{t\in\Zc}F(K\to t)\,\lambda_t(L)\Bigr),
+\]
+the limiting expected number of exits from $K$ that reach $L$ directly or through $\Zc$; for an atom the transitions to itself count as exits, for a diffuse component the moves inside it do not. It is finite, because flows from a component to cues outside it stay bounded. Let $\tilde\pi_L=\lim\bigl(\pi_L+\sum_{t\in\Zc}\pi_t\lambda_t(L)\bigr)$, the limiting probability that the first material component met is $L$. Every visit to $\Zc$ that starts from the initial cue or from an exit of a material component ends, up to a vanishing expected number, by entering a material component, and each entry into a material component from $\Zc$ is the end of such a visit. Hence \eqref{eq:compbal} and \eqref{eq:compval} become, with \eqref{eq:landing},
+\begin{gather}
+ \lim m_K+\sum_L\tilde F_{KL}=\tilde\pi_K+\sum_L\tilde F_{LK},\label{eq:macrobal}\\
+ \lim\sum_{s\in K}\sum_{A\ne\varnothing}\Nv_sc_A(p(s))\bigl(R(A)-v(K)\bigr)+\sum_L\tilde F_{KL}\bigl(v(L)-v(K)\bigr)=0,\label{eq:macroval}
+\end{gather}
+where $L$ runs over material components; a transition from $K$ back to $K$ through $\Zc$, and for an atom a transition to itself, appears on both sides of \eqref{eq:macrobal}. Put $\omega_K=\tilde\pi_K+\sum_L\tilde F_{LK}$, which equals $\lim m_K+\sum_L\tilde F_{KL}$ and is positive and finite; $r_K=\lim m_K/\omega_K\in(0,1]$; $(1-r_K)P_{KL}=\tilde F_{KL}/\omega_K$, so that $P_K$ is a stochastic row when $r_K<1$ (and any row when $r_K=1$); $\xi_{K,A}=\lim\sum_{s\in K}\Nv_sc_A(p(s))/m_K$; $\nu=\tilde\pi$. For an atom $s$ these definitions give $\omega_s=\lim\Nv_s$, $r_s=h$, $\xi_s=c_\cdot(p)/h$, and $P_s$ equal to the limit raw row $\lim P^0_{s\cdot}$ with each transition into $t\in\Zc$ redirected by $\lambda_t$, the self-transitions included. For a diffuse $K$, $\xi_K$ gives no weight to coalitions of two or more players, by the bound on joint quitting above; let $z_K$ be its law of the single quitter. Then \eqref{eq:macrobal} is \eqref{eq:occupation}, \eqref{eq:macroval} divided by $\omega_K$ is \eqref{eq:macro} with $v(K)$, and
+\[
+ \mu_A=\sum_K\omega_Kr_K\xi_{K,A},\qquad w=\lim\sum_s\pi_sV(s)=\sum_K\tilde\pi_Kv(K),
+\]
+because the terminal masses of weak cues and of $\Zc$, and the probability of never ending, tend to zero, and because of \eqref{eq:landing} for initial cues in $\Zc$. So \eqref{eq:targets} holds.
+
+\paragraph{Guards.} Let $K$ be diffuse. For $s\in K$, $U_i(s)\ge\Q_i(p(s))\to R_i(\{i\})=0$ because all quit probabilities at $s$ tend to zero, and $U(s)-V(s)\to0$; hence $v_i(K)\ge0$. If $z_{K,i}>0$, some $s\in K$ has $\Nv_sp_i(s)$ bounded below, since the probability that $i$ quits alone at a date with cue $s$ is at most $\Nv_sp_i(s)$; by Lemma~\ref{lem:basic}(c), $U_i(s)-\Q_i(p(s))\to0$, and therefore $v_i(K)=\lim U_i(s)=0$. So (D) holds.
+
+For atoms and weak cues, let the index tend to infinity in \eqref{eq:bellman}. The functions $\Q_i$ and $\W_i$ are continuous in $(p,P^0_{s\cdot},U)$ and $U$ is bounded. The limit of $U$ equals $v(K)$ on a material component $K$ by Lemma~\ref{lem:comp}, equals $\sum_L\lambda_t(L)v(L)$ on $t\in\Zc$ by \eqref{eq:landing}, and on a weak cue $t$ we call it $u(t)$. Every weak cue becomes a dormant state with quit probabilities $\lim p(t)$, benchmark $u(t)$ and raw row $\lim P^0_{t\cdot}$ with transitions into $\Zc$ redirected by $\lambda$; its guards (O) are the limits of \eqref{eq:bellman}. For an atom $s$ with $h=1$ the raw row is $\lim P^0_{s\cdot}$ redirected in the same way, and for an atom with $h<1$ the raw row charges only substantial cues and its redirection is the material row $P_s$; in both cases the guards (A) are the limits of \eqref{eq:bellman}, with $\lim U(s)=v(s)$. Redirection does not change $\W_i$, by \eqref{eq:landing}. No optimality of the prescribed play at a dormant state is needed, because only the initial regret is controlled.
+
+Each material state uses at least one substantial cue and each dormant state one weak cue, so the certificate has at most $|S|\le k$ states. This proves necessity.
+
+\subsection{Proof of Theorem~\ref{thm:char}: sufficiency}\label{sec:sufficiency}
+
+Fix a certificate for $(\mu,w)$ and $\delta>0$. The model has one cue for each state of the certificate and the initial distribution $\nu$. At an atomic or dormant state $s$ the quit probabilities are $p(s)$ and the transition row is $\Praw_s$. At a diffuse state $s$ let $p_i(s)=\delta z_{s,i}$, $h=h(\delta z_s)=\delta+O(\delta^2)$, and let the transition row be $(1-\alpha_s)\mathbf 1_s+\alpha_sP_s$, where $\mathbf 1_s$ is the unit row at $s$ and
+\begin{equation}\label{eq:advance}
+ \alpha_s=\frac{h\,(1-r_s)}{r_s\,(1-h)}=\delta\,\frac{1-r_s}{r_s}+O(\delta^2);
+\end{equation}
+for small $\delta$ this is a stochastic row. Waiting and drawing the same cue again is allowed.
+
+\paragraph{The prescribed play.} No dormant cue is reached under the prescription: only raw rows of atoms with $h_s=1$ and of dormant states point to dormant states, and at an atom with $h_s=1$ somebody quits. At a diffuse cue a date ends the game with probability $h$, keeps the cue with probability $(1-h)(1-\alpha_s)$ and moves according to $P_s$ with probability $(1-h)\alpha_s$; the probability of ending before moving is $h/(h+(1-h)\alpha_s)=r_s$. So the cues follow the macro chain of the certificate with the kill rates $r_s$ and rows $P_s$ exactly; the conditional terminal law is exact at atoms and equals $\xi^\delta_s=c_\cdot(\delta z_s)/h$ at diffuse states, with $\|\xi^\delta_s-\xi_s\|_1=O(\delta)$. Hence the truthful values $V^\delta$ solve \eqref{eq:macro} with $\xi^\delta$ in place of $\xi$, and $V^\delta-v=(I-\diag(1-r)P)^{-1}\diag(r)\bigl(\textstyle\sum_A(\xi^\delta_{\cdot,A}-\xi_{\cdot,A})R(A)\bigr)=O(\delta)$, since all $r_s>0$. The terminal law is $\sum_s\omega_sr_s\xi^\delta_s=\mu+O(\delta)$, the initial payoff is $w+O(\delta)$, and the game ends with probability one. A visit of the macro chain to a diffuse state lasts $r_s/h=O(1/\delta)$ dates in expectation, and a visit to an atom one date, so the expected duration is $O(1/\delta)$.
+
+\paragraph{Deviations.} We use two lemmas.
+
+\begin{lemma}[Comparison]\label{lem:comparison}
+Fix a public model, a player $i$ and a function $u_i$ on the cues. Put $e^Q(s)=(\Q_i(p(s))-u_i(s))^+$ and $e^W(s)=(\W_i(p(s),P^0_{s\cdot};u)-u_i(s))^+$. Call a cue $s$ \emph{safe} if no cue $t$ with $h_{-i}(p(t))>0$ can be reached from $s$ in the graph of $P^0$ ($s$ itself included), and assume $u_i\ge0$ on safe cues. Let $\tau$ be the first date at which the game has ended or the cue is safe, and assume that $\E^{\rm wait}_s\tau<\infty$ for every $s$, where ``wait'' denotes the strategy of $i$ never to quit. Then every strategy $\sigma$ of $i$ gives, from a live date with cue $s$, at most
+\[
+ u_i(s)+\E^\sigma_s\sum_{t<\tau}q_t\,e^Q(s_t)+\E^{\rm wait}_s\sum_{t<\tau}e^W(s_t)\ \le\ u_i(s)+\max_te^Q(t)+\E^{\rm wait}_s\sum_{t<\tau}e^W(s_t),
+\]
+where $q_t$ is the conditional probability that $\sigma$ quits at the live date $t$, and the sums run over live dates.
+\end{lemma}
+
+\begin{proof}
+Couple the cue process and the draws of the opponents for all strategies of $i$; until the game ends they do not depend on what $i$ does. Then the date $\tau^\sigma$ at which the game has ended or the cue is safe under $\sigma$ satisfies $\tau^\sigma\le\tau^{\rm wait}$, and the cues before $\tau^\sigma$ are the same. Let $Z_t$ be the payoff received before date $t$ if the game has ended, and $u_i(s_t)$ if it is live at $t$. At a live date $t<\tau^\sigma$,
+\[
+ \E[Z_{t+1}-Z_t\mid\text{past}]=q_t\bigl(\Q_i(p(s_t))-u_i(s_t)\bigr)+(1-q_t)\bigl(\W_i(p(s_t),P^0_{s_t\cdot};u)-u_i(s_t)\bigr)\le q_te^Q(s_t)+e^W(s_t).
+\]
+The increments of $Z$ are bounded and $\E\tau^\sigma\le\E\tau^{\rm wait}<\infty$, so by optional stopping $\E Z_{\tau^\sigma}\le u_i(s)+\E^\sigma\sum_{t<\tau^\sigma}(q_te^Q(s_t)+e^W(s_t))$, and the live dates before $\tau^\sigma$ are live dates before $\tau^{\rm wait}$ with the same cues. If the game is live at $\tau^\sigma$, the cue is safe, no opponent ever quits again, and the continuation payoff of $i$ is $0$ if it quits later and $N_i<0$ if it never quits; both are at most $u_i(s_{\tau^\sigma})$. So the payoff of $\sigma$ is at most $\E Z_{\tau^\sigma}$. The second bound holds because $\sum_tq_t$ is the probability that $i$ quits, at most one.
+\end{proof}
+
+\begin{lemma}[Episodes]\label{lem:episodes}
+In the model built from a fixed certificate with parameter $\delta$, there are $C,\delta_0>0$ such that for $\delta<\delta_0$, every player $i$ and every cue $s$: $\E^{\rm wait}_s\tau<\infty$, the expected number of dates before $\tau$ at diffuse cues is at most $C/\delta$, and at atomic or dormant cues at most $C$.
+\end{lemma}
+
+\begin{proof}
+Let $i$ wait forever. At a diffuse cue $s$ an opponent quits at a date with probability $g_s=h_{-i}(\delta z_s)=\delta(1-z_{s,i})+O(\delta^2)$, and otherwise the cue moves according to $P_s$ with probability $\alpha_s$. An \emph{episode} is the stretch from the arrival at a diffuse cue to the next quit of an opponent or move, or a single date at an atomic or dormant cue. Restricted to unsafe cues, the cues at the starts of episodes form a substochastic chain $E^\delta$ with
+\[
+ E^\delta_{st}=\frac{(1-g_s)\alpha_sP_{st}}{g_s+(1-g_s)\alpha_s}\ \ (s\text{ diffuse}),\qquad
+ E^\delta_{st}=c^{(-i)}_\varnothing(p(s))\,\Praw_{st}\ \ (s\text{ atomic or dormant});
+\]
+mass is lost when an opponent quits or a safe cue is entered. As $\delta\to0$, $E^\delta\to E^0$ with $E^0_{st}=(1-r_s)P_{st}/((1-r_s)+r_s(1-z_{s,i}))$ at diffuse $s$, and the rows at other cues do not depend on $\delta$; for $\delta>0$, $E^\delta$ and $E^0$ have the same positive entries. (If $z_{s,i}=1$ and $r_s=1$, then $g_s=\alpha_s=0$, the cue is kept forever with no opposing quit, and it is safe.) From an unsafe cue $s$ a cue $t$ with $h_{-i}(p(t))>0$ is reachable in the graph of $P^0$; along a shortest such path every cue before $t$ has no opposing quit probability, so the path uses positive entries of $E^0$, and at $t$ the chain $E^0$ loses mass: $r_t(1-z_{t,i})/((1-r_t)+r_t(1-z_{t,i}))>0$ at a diffuse $t$, and $h_{-i}(p(t))>0$ otherwise. Hence $E^0$ has spectral radius below one, and $\sum_n(E^\delta)^n$ is bounded for small $\delta$: the expected number of episodes is bounded. A diffuse episode lasts on average $1/(g_s+(1-g_s)\alpha_s)$ dates; $g_s$ and $\alpha_s$ are each either zero or at least a constant times $\delta$, and at an unsafe cue they are not both zero, so this is $O(1/\delta)$.
+\end{proof}
+
+Now apply Lemma~\ref{lem:comparison} with $u=v$ on material cues and the benchmarks on dormant cues. At atomic and dormant cues $e^Q=e^W=0$ by the guards (A) and (O), since the transition rows of the model are the raw rows. At a diffuse cue, $e^Q\le\Q_i(\delta z_s)=O(\delta)$ because $v_i(s)\ge0$, and
+\[
+ \begin{aligned}
+ \W_i(\delta z_s,P^0_{s\cdot};v)-v_i(s)&=\delta\Bigl[(Mz_s)_i-(1-z_{s,i})v_i(s)+\frac{1-r_s}{r_s}\bigl((P_sv)_i-v_i(s)\bigr)\Bigr]+O(\delta^2)\\
+ &=\delta\,z_{s,i}v_i(s)+O(\delta^2)=O(\delta^2),
+ \end{aligned}
+\]
+because \eqref{eq:macro} at a diffuse state reads $v(s)=r_sMz_s+(1-r_s)P_sv$, that is, $\frac{1-r_s}{r_s}(P_sv-v(s))=v(s)-Mz_s$, and because $z_{s,i}v_i(s)=0$. On safe cues $u_i\ge0$: there $h_{-i}$ vanishes, so $\Q_i=R_i(\{i\})=0$, and $u_i\ge\Q_i$ by the guards, or $v_i\ge0$ at a diffuse state. By Lemma~\ref{lem:episodes} every strategy of $i$ gives from a material cue $s$ at most $v_i(s)+O(\delta)+O(\delta^2)\cdot O(1/\delta)=v_i(s)+O(\delta)$, while $V^\delta_i(s)=v_i(s)+O(\delta)$. This proves the theorem.
+
+\subsection{An off-path cue can be needed}\label{sec:offpath}
+
+\begin{mainprop}[An off-path cue can be needed]\label{prop:offpath}
+Consider the three-player game with
+\[
+ R(\{1\})=(0,1,1),\ \ R(\{2\})=(1,0,0),\ \ R(\{1,2\})=(-\tfrac12,1,1),\ \ R(A)=(-2,0,0)\ \text{if }3\in A,
+\]
+and $N=(-1,-1,-1)$; it satisfies \eqref{eq:neverneg}. Let $\mu$ be the law with $\mu_{\{1\}}=\mu_{\{1,2\}}=\frac12$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=3pt]
+\item $\mu$ is the terminal law of an exact Nash equilibrium of a two-cue public model in which the second cue is reached only after a deviation; the payoff is $(-\frac14,1,1)$.
+\item In every sequence of public models whose initial regret tends to zero and whose terminal laws tend to $\mu$, the smallest hit probability of a cue tends to zero.
+\item In particular $\mu$ is not the limit of the terminal laws of one-cue models with vanishing initial regret, and in every sequence of two-cue models as in \textup{(b)} one of the two cues has a hit probability tending to zero.
+\end{enumerate}
+\end{mainprop}
+
+\begin{proof}
+(a) At the initial cue $p=(1,\frac12,0)$; if all wait, the next cue is the second cue, at which $p=(0,0,1)$ and which is followed by itself. Under the prescription player~1 quits at date $0$, alone or with player~2 with probability $\frac12$ each, so the law is $\mu$ and the payoff is $(-\frac14,1,1)$. At the second cue player~3 quits for sure at every date, so player~1 receives $-2$ whatever she does there. At the initial cue player~1 receives $\frac12\cdot0+\frac12\cdot(-\frac12)=-\frac14$ by quitting and $\frac12\cdot1+\frac12\cdot(-2)=-\frac12$ by waiting; player~2 receives $1$ by quitting and $1$ by waiting; player~3 receives $0$ by quitting and $1$ by waiting. By \eqref{eq:bellman} the best values at the initial cue equal the truthful values, so no deviation gains: the profile is an exact Nash equilibrium. The second cue is reached only if player~1 waits at date $0$.
+
+(b) Suppose not. Then along a subsequence every cue has hit probability at least some $\eta>0$. Let $\beta$ be the probability that the game ends with a coalition other than $\{1\}$ and $\{1,2\}$ or never ends; $\beta\to0$ because the terminal laws tend to $\mu$, whose total mass is one. By the strong Markov property, from a live date with any cue $y$ that probability is at most $\beta/\eta$. The payoffs of player~1 are $0$ on $\{1\}$, $-\frac12$ on $\{1,2\}$ and at least $-2$ otherwise, so
+\[
+ U_1(y)\ \ge\ V_1(y)\ \ge\ -\tfrac12-\theta,\qquad\theta=2\beta/\eta\to0,
+\]
+for every cue $y$. At a cue $x$ with $p=p(x)$ we have $\Q_1(p)=-\frac12p_2(1-p_3)-2p_3$ and, by the bound just proved,
+\[
+ \W_1(p,P^0_{x\cdot};U)\ \ge\ p_2(1-p_3)-2p_3+(1-p_2)(1-p_3)\bigl(-\tfrac12-\theta\bigr).
+\]
+Since $U_1(x)\ge\W_1$ by \eqref{eq:bellman},
+\[
+ U_1(x)-\Q_1(p)\ \ge\ (1-p_3)\Bigl[\tfrac32p_2-(1-p_2)\bigl(\tfrac12+\theta\bigr)\Bigr]\ \ge\ (1-p_3)\bigl(2p_2-\tfrac12-\theta\bigr).
+\]
+Multiply by $\Nv_xp_1(x)$, sum over $x$ and use Lemma~\ref{lem:basic}(c):
+\[
+ \sum_x\Nv_xp_1(x)\bigl(1-p_3(x)\bigr)\bigl(2p_2(x)-\tfrac12-\theta\bigr)\le\varepsilon .
+\]
+The probabilities of the coalitions $\{1,2\}$ and $\{1\}$ are $\mu_{\{1,2\}}=\sum_x\Nv_xp_1p_2(1-p_3)$ and $\mu_{\{1\}}=\sum_x\Nv_xp_1(1-p_2)(1-p_3)$, so the inequality reads
+\[
+ 2\mu_{\{1,2\}}-\bigl(\tfrac12+\theta\bigr)\bigl(\mu_{\{1\}}+\mu_{\{1,2\}}\bigr)\le\varepsilon .
+\]
+Along the subsequence the left side tends to $1-\frac12=\frac12$ and the right side to zero, a contradiction.
+
+(c) A single cue has hit probability one. For two cues, (b) says that the smaller hit probability tends to zero.
+\end{proof}
+
+The argument of (b) shows what the off-path cue does: player~1 must be kept from waiting at the cue where she quits together with player~2, which requires a continuation worth at most $-\frac32$ to her, while every outcome in the support of $\mu$ gives her at least $-\frac12$. The continuation must therefore use an outcome outside the support, which can be supplied only at a cue that is rarely reached. In the limit certificate of the proof of Theorem~\ref{thm:char} such a cue becomes a dormant state. A certificate for $(\mu,(-\frac14,1,1))$ can also do without dormant states: its punishing state can be an atom with $p=(0,0,1)$ that the macro chain never visits ($\omega=0$). The proposition concerns the cues of approximating models, not the kinds of states of a certificate. With one cue the regret of player~1 is large: a sequence of one-cue models whose laws tend to $\mu$ has $p\to(1,\frac12,0)$, and waiting forever then gives player~1 a payoff tending to $R_1(\{2\})=1$, against $-\frac14$.
+
+\begin{remark}[A two-player example]\label{rem:twoplayer}
+In the two-player game with $R(\{1\})=(0,1)$, $R(\{2\})=(1,0)$, $R(\{1,2\})=(1,1)$ and $N=(-1,-1)$, let $\mu_{\{1\}}=\mu_{\{1,2\}}=\frac12$. (i) With two cues, $p=(1,\frac12)$ at the initial cue and a second cue at which nobody quits and which is followed by itself, reached only if both wait, the law $\mu$ is that of an exact Nash equilibrium with payoff $(\frac12,1)$: player~1 receives $\frac12$ by quitting and $\frac12$ by waiting, since her best payoff at the second cue is zero; player~2 receives $1$ either way. (ii) For one cue with $p_2>0$, waiting forever gives player~1 the payoff $1$, so her regret equals exactly $\mu_{\{1\}}$; with $p_2=0$ there is no joint quitting. So $\mu$ is not a limit of one-cue models with vanishing regret. (iii) The same law and the same payoff are those of an exact Nash equilibrium of a two-cue model in which both cues are reached: $\pi=(\frac34,\frac14)$, $p=(1,\frac23)$ at the first cue, which is followed by the second cue if both wait, and $p=(1,0)$ at the second, which is followed by itself. At the first cue player~1 receives $\frac23$ by quitting and $\frac23\cdot1+\frac13\cdot0=\frac23$ by waiting; at the second, waiting forever gives her $-1$ and quitting $0$; player~2 receives $1$ at both cues whatever she does. So this example shows that one cue can be too few, and not that an off-path cue can be needed. The difference with Proposition~\ref{prop:offpath} is that here the continuation that deters player~1 from waiting, worth zero to her, is provided by an outcome in the support of $\mu$.
+\end{remark}
+
+\section{A target that needs an unbounded number of cues}\label{sec:rot}
+
+\subsection{The games and the theorem}\label{sec:table}
+
+All games of this section have twelve players: two groups $A=\{A_0,A_1,A_2\}$ and $B=\{B_0,B_1,B_2\}$ of three \emph{core} players, and a \emph{marker} $A'_j$ or $B'_j$ for each core player; indices within a group are taken modulo three. In all of them a coalition of two or more players gives $1$ to each of its members and $0$ to every other player, and $N_i=-1$ for every $i$. So \eqref{eq:neverneg} holds, and since $R_i(\{i\})=0$, $\Q_i(p)=h_{-i}(p)\in[0,1]$: a player who quits receives $1$ if somebody quits with her and $0$ otherwise. The games differ only in the rewards when one player quits alone.
+
+Let $e=(1,1,1)^\top$, $\Pi=ee^\top/3$, $\hat e=e/3$, $C=I-ee^\top$, and
+\begin{equation}\label{eq:rotation}
+ \Theta=\frac17\begin{pmatrix}3&-2&6\\6&3&-2\\-2&6&3\end{pmatrix},\qquad
+ \Theta_t=\Pi+t(\Theta-\Pi)\quad(\tfrac12\le t\le1).
+\end{equation}
+For $t\in[\frac12,1]$ the game $G_t$ has the following rewards for quitting alone. On the six core singletons the core players receive
+\begin{equation}\label{eq:coretable}
+ M^{\rm core}_t=\begin{pmatrix}C&-C L_A\\-C L^t_B&C\end{pmatrix},\qquad L_A=2I,\quad L^t_B=2\Theta_t^{-1},
+\end{equation}
+where the rows are the receiving players $A_0,A_1,A_2,B_0,B_1,B_2$ and the columns the quitting players in the same order. A core player receives $0$ when a marker quits alone. When a core player quits alone, the marker $A'_j$ receives the reward of $A_j$ minus half the reward of $A_{j+1}$, and $B'_j$ the reward of $B_j$ minus half the reward of $B_{j+1}$. When a marker quits alone, every other marker receives $1$ and the quitting marker $0$. Let $M_t$ be the $12\times12$ matrix of these rewards, and $G_*=G_1$, $M=M_1$. For rational $t$ all rewards are rational. In $G_*$ the rewards for quitting alone take the values $-1,-\frac12,-\frac27,-\frac17,0,\frac27,\frac12,1,\frac87,2,\frac{17}7,\frac{18}7$.
+
+\begin{lemma}[The rotation]\label{lem:rotation}
+$\Theta$ is orthogonal with determinant one and $\Theta e=e$; on the plane $e^\perp$ it is the rotation by an angle $\varphi$ with $\cos\varphi=\frac17$, and on $e^\perp$ the matrix $\Theta_t$ is $t$ times this rotation, while $\Theta_te=e$. The angle $\varphi$ is not a rational multiple of $2\pi$, and for every integer $d\ge1$ the number $7^d(3-\tr\Theta^d)$ is a positive integer; with $\lambda=e^{i\varphi}=(1+4i\sqrt3)/7$,
+\[
+ |1-\lambda^d|^2=3-\tr\Theta^d\ \ge\ 7^{-d}.
+\]
+\end{lemma}
+
+\begin{proof}
+The rows of $7\Theta$ have squared length $49$ and are pairwise orthogonal, and each row of $\Theta$ sums to one; the trace is $\frac97=1+2\cos\varphi$, so $\cos\varphi=\frac17$, and $\Theta$ is the rotation of $e^\perp$ by $\varphi$ (for one of the two orientations of the plane), with determinant one. Since $\Pi$ is the projection on the line of $e$ and commutes with $\Theta$, $\Theta_t$ acts as $\Theta$ on that line and as $t\Theta$ on $e^\perp$. If $\Theta^d=I$ for some $d\ge1$, then $\lambda$ is a root of unity, so $\lambda+\bar\lambda=\frac27$ is an algebraic integer and a rational number, hence an integer, which it is not. Hence $\Theta^d\ne I$, so $\lambda^d\ne1$, and $3-\tr\Theta^d=2-2\cos(d\varphi)=|1-\lambda^d|^2>0$. Since $7^d\Theta^d$ has integer entries, $7^d(3-\tr\Theta^d)$ is a positive integer, at least one.
+\end{proof}
+
+The core block \eqref{eq:coretable} is invertible: its determinant is $\det(C)^2\det(I-L^t_BL_A)=4\det(I-4\Theta_t^{-1})$, and $I-4\Theta_t^{-1}$ has the eigenvalue $-3$ on the line of $e$ and the eigenvalues $1-4t^{-1}e^{\mp i\varphi}\ne0$ on $e^\perp$. The rewards of markers on marker singletons form the matrix $ee^\top-I$ of order six, which has the eigenvalues $5$ and $-1$, and the core players receive $0$ on marker singletons; so $M_t$ is block triangular with invertible diagonal blocks, and \emph{$M_t$ is invertible}. (For $t=1$: $\det C=-2$, $\det(I-4\Theta^{-1})=-\frac{333}7$, the core block has determinant $-\frac{1332}7$, and $\det M=\frac{6660}7$.)
+
+\paragraph{The target.} Let
+\[
+ b_0=\bigl(\tfrac13+\tfrac1{100},\ \tfrac13-\tfrac1{100},\ \tfrac13\bigr)^\top,\qquad x_*=\tfrac13\bigl(2b_0,\ b_0,\ 0\bigr)\in\R^{12},\qquad w_t=M_tx_*,\quad w_*=w_1,
+\]
+where $x_*$ lists the probabilities of the singletons of $A_0,A_1,A_2$, then $B_0,B_1,B_2$, then of the six markers. Then
+\[
+ w_*=\bigl(0,0,0,\ \tfrac{473}{700},\tfrac{471}{700},\tfrac{114}{175},\ 0,0,0,\ \tfrac{19}{56},\tfrac{243}{700},\tfrac{439}{1400}\bigr)
+\]
+in the order $A$, $B$, $A'$, $B'$. If $\mu$ is a law with $J(\mu)=0$, it is a law of single quitters $x$, and its payoff is $M_tx$; since $M_t$ is invertible, the payoff $w_t$ determines the law $x=x_*$. The target is a payoff together with the requirement of vanishing joint quitting; the law is then determined.
+
+\begin{mainthm}[A target that needs an unbounded number of cues]\label{thm:rot}
+Consider the game $G_*$ and its target $w_*$.
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt,topsep=3pt]
+\item For no $k$ is there a sequence of public models with at most $k$ cues whose initial regret, probability $J$ of joint quitting and payoff error $\|w-w_*\|_\infty$ all tend to zero.
+\item There are constants $C,\varepsilon_0>0$ such that for every $0<\varepsilon\le\varepsilon_0$ some public model with at most $C\log(1/\varepsilon)$ cues has initial regret at most $\varepsilon$, payoff error at most $\varepsilon$, and at every cue at most one player with a positive quit probability, so that $J=0$.
+\item There are constants $c,\varepsilon_0>0$ such that every public model whose initial regret, payoff error and probability of joint quitting are at most $\varepsilon\le\varepsilon_0$ has at least $c\log(1/\varepsilon)$ cues.
+\item For $t\in[\frac12,1)$ let $k(t)$ be the least $k$ for which there is a sequence of public models for $G_t$ with at most $k$ cues whose initial regret, probability of joint quitting and error from the payoff $w_t$ tend to zero. Then $k(t)$ is finite, and $k(t)\to\infty$ as $t\uparrow1$. For rational $t$ the game $G_t$ and the target $w_t$ are rational.
+\end{enumerate}
+\end{mainthm}
+
+The constants of parts (2) and (3) depend only on the table; the proof of part (2) gives explicit ones, the proof of part (3) does not. Part (1) also follows from part (3); we give a separate proof because it is short, uses only Theorem~\ref{thm:char}, and is needed for part (4). Part (1) needs vanishing joint quitting, and nothing is claimed when joint quitting is allowed. Part~(3) is proved in Appendix~\ref{app:lower}.
+
+\subsection{Reduction for a zero joint budget}\label{sec:reduction}
+
+\begin{lemma}[Only diffuse states]\label{lem:reduction}
+Let $t\in[\frac12,1]$, and let a certificate for $G_t$ and $(\mu,w)$ have $J(\mu)=0$. Then there is a certificate for $(\mu,w)$ with no more states, in which every state is diffuse and every state has $\omega_s>0$.
+\end{lemma}
+
+\begin{proof}
+Remove the states with $\omega_s=0$ and the dormant states (for a remaining state with $r_s=1$ the row $P_s$, which plays no role, is replaced by any row on the remaining states). If $\omega_s>0$ and $(1-r_s)P_{st}>0$ then $\omega_t>0$ by \eqref{eq:occupation}, and $\nu$ charges only states with $\omega_s>0$, so \eqref{eq:macro} to \eqref{eq:targets} still hold. Let $s$ be a remaining atom. Since $\omega_sr_s>0$ and $\mu$ gives no weight to coalitions of two or more players, $c_A(p(s))=0$ for $|A|\ge2$, so exactly one player $j$ has $p_j(s)>0$. For $i\ne j$ the guard gives $v_i(s)\ge\Q_i(p(s))=p_j(s)\ge0$, and for $j$ it gives $v_j(s)\ge\Q_j=0$. If $p_j(s)=1$, then $v(s)=R(\{j\})$ and $v_j(s)=0$. If $p_j(s)<1$, \eqref{eq:macro} gives $v_j(s)=(1-p_j(s))(P_sv)_j$, and the wait guard gives $v_j(s)\ge\W_j=(P_sv)_j$; together $p_j(s)v_j(s)\le0$, so $v_j(s)=0$. Thus the atom satisfies (D) with $z_s$ the unit vector of $j$, the same kill rate and the same row; we call it diffuse. The remaining conditions do not involve raw rows or dormant states.
+\end{proof}
+
+\subsection{Proof of part (1): no fixed number of cues}\label{sec:nofinite}
+
+Let $\Delta=\{b\in\R^3:b\ge0,\ e^\top b=1\}$.
+
+\begin{lemma}[From limits to polygons]\label{lem:polygon}
+Let $t\in[\frac12,1]$ and $k\ge1$, and suppose that there is a sequence of public models for $G_t$ with at most $k$ cues whose initial regret, probability of joint quitting and error from $w_t$ tend to zero. Then there are points $g_1,\dots,g_k\in\Delta$ whose convex hull $\mathcal P$ contains $b_0$ and satisfies $\Theta_t\mathcal P\subseteq\mathcal P$.
+\end{lemma}
+
+\begin{proof}
+Along a subsequence the terminal laws converge to a law $\mu$ on nonempty coalitions (by Lemma~\ref{lem:basic}(a) the probability of never ending tends to zero), with $J(\mu)=0$. By Theorem~\ref{thm:char} there is a certificate for $(\mu,w_t)$ with at most $k$ states, and by Lemma~\ref{lem:reduction} one in which all states are diffuse and reached. As shown after \eqref{eq:coretable}, $\mu$ is the law of single quitters $x_*$. For a state $s$ let $\lambda(s)\in\R^{12}$ be the law of the single quitter at the end of the macro chain started at $s$; then $v(s)=M_t\lambda(s)$, since both solve \eqref{eq:macro}. Since $\omega_sr_sz_s\le x_*$ coordinatewise and $\omega_sr_s>0$, no state gives positive probability to a marker, and neither does $\lambda(s)$. Write $\lambda(s)=(a_s,b_s,0)$ with $a_s,b_s\in\R^3_+$, $e^\top(a_s+b_s)=1$.
+
+\emph{Types.} A marker receives on core singletons the reward of its core player minus half the reward of the next one, so $v_{A'_j}(s)=v_{A_j}(s)-\frac12v_{A_{j+1}}(s)$. If $z_s$ charges a player of $A$, say $A_j$, then $v_{A_j}(s)=0$ by (D); since all values are nonnegative, $0=v_{A_j}\ge\frac12v_{A_{j+1}}$ gives $v_{A_{j+1}}(s)=0$, and in the same way $v_{A_{j+2}}(s)=0$. The values of the players of $A$ are $Ca_s-CL_Ab_s=C(a_s-2b_s)$, and $C$ is invertible, so $a_s=2b_s$. We say that $s$ has \emph{type $A$}. In the same way, if $z_s$ charges a player of $B$, then $b_s=L^t_Ba_s$, and $s$ has \emph{type $B$}. A state cannot have both types, since then $(I-4\Theta_t^{-1})a_s=0$, so $a_s=0$, $b_s=0$, which contradicts $e^\top(a_s+b_s)=1$. Every state charges some core player, so it has exactly one type, and a state of type $A$ charges only players of $A$. For a state of type $A$, $e^\top b_s=\frac13$.
+
+\emph{First hits.} Let $s$ have type $A$. In the macro chain started at $s$ every state visited before the first state of type $B$ has type $A$ and gives no probability to players of $B$; so $b_s=\sum_{t'}\varphi_{st'}b_{t'}$, where $\varphi_{st'}$ is the probability that the first state of type $B$ visited is $t'$. At such $t'$, $b_{t'}=2\Theta_t^{-1}a_{t'}$, and in the same way $a_{t'}=\sum_{s'}\psi_{t's'}a_{s'}=2\sum_{s'}\psi_{t's'}b_{s'}$, with $s'$ of type $A$. Hence
+\[
+ \Theta_tb_s=4\sum_{s'}(\varphi\psi)_{ss'}\,b_{s'},
+\]
+a nonnegative combination of the vectors $b_{s'}$ of states of type $A$. All these vectors have coordinate sum $\frac13$, and $e^\top\Theta_t=e^\top$; so with $\mathcal P=\conv\{3b_s:s\text{ of type }A\}\subseteq\Delta$ we get $\Theta_t\mathcal P\subseteq\mathcal P$.
+
+\emph{The initial point.} The coordinates of $w_t$ for the players of $A$ are zero, $w_t=\sum_s\nu_sv(s)$ and $v\ge0$, so every state with $\nu_s>0$ has zero values for the players of $A$. A state of type $B$ has these values equal to $C(a_s-2b_s)=C(I-4\Theta_t^{-1})a_s\ne0$, because $a_s\ne0$ and both matrices are invertible. So $\nu$ charges only states of type $A$, and the part for $B$ of $x_*=\sum_s\nu_s\lambda(s)$ gives $b_0=\sum_s\nu_s\,3b_s\in\mathcal P$. The number of states of type $A$ is at most $k$; repeat points if there are fewer.
+\end{proof}
+
+\begin{lemma}[No invariant polygon]\label{lem:noinvariant}
+There is no finite set of points of the plane $\{e^\top b=1\}$ whose convex hull $\mathcal P$ contains $b_0$ and satisfies $\Theta\mathcal P\subseteq\mathcal P$.
+\end{lemma}
+
+\begin{proof}
+On the plane $\{e^\top b=1\}$, $\Theta$ is the rotation about $\hat e$ by the angle $\varphi$ of Lemma~\ref{lem:rotation}, and $\varphi/2\pi$ is irrational; so the angles $n\varphi$, $n\ge0$, are dense modulo $2\pi$. Let $\rho$ be any rotation about $\hat e$ and $\Theta^{n_j}\to\rho$. For $x\in\mathcal P$, $\Theta^{n_j}x\in\mathcal P$ and $\Theta^{n_j}x\to\rho x$, so $\rho\mathcal P\subseteq\mathcal P$, since $\mathcal P$ is closed. Applying this to $\rho^{-1}$ gives $\rho\mathcal P=\mathcal P$. The largest distance $D$ of a point of $\mathcal P$ from $\hat e$ is at least $|b_0-\hat e|>0$. A point of $\mathcal P$ at distance $D$ from $\hat e$ is an extreme point of $\mathcal P$, because the squared distance is strictly convex, and the set of these points is invariant under all rotations, so it is the whole circle of radius $D$. Hence $\mathcal P$ has infinitely many extreme points, while the convex hull of finitely many points has finitely many.
+\end{proof}
+
+By the criterion of \hyperlink{cite.dd46}{Dmitriev and Dynkin} (\hyperlink{cite.dd46}{1946}), as stated by \hyperlink{cite.vg2026}{Verbeken and Ginis} (\hyperlink{cite.vg2026}{2026}), an invariant polygon as in Lemma~\ref{lem:noinvariant} with at most $k$ vertices would, after the identification of the plane $\{e^\top b=1\}$ with $\C$ that sends $\hat e$ to $0$ and makes $\Theta$ the multiplication by $\lambda$, make $\lambda$ an eigenvalue of a stochastic matrix of order $k$, and eigenvalues of modulus one of stochastic matrices are roots of unity; Lemma~\ref{lem:noinvariant} is a direct proof of the case we need. Part~(1) of Theorem~\ref{thm:rot} follows from Lemmas~\ref{lem:polygon} (with $t=1$) and~\ref{lem:noinvariant}.
+
+\subsection{Proof of part (2): a construction with a logarithmic number of cues}\label{sec:construction}
+
+\begin{lemma}[Roles]\label{lem:roles}
+Let $t\in[\frac12,1]$ and let $b$ be a point of the plane $\{e^\top b=1\}$ with $|b-\hat e|\le\frac1{40}$ (Euclidean norm). Put
+\begin{gather*}
+ X_A(b)=\tfrac13(2b,\ b,\ 0),\qquad X_B(b)=\tfrac13(\Theta_tb,\ 2b,\ 0),\\
+ z^A(b)=\bigl(\tfrac13(4b-\Theta_tb),\ 0,\ 0\bigr),\qquad z^B(b)=\bigl(0,\ \tfrac13(4b-\Theta_tb),\ 0\bigr),
+\end{gather*}
+vectors in $\R^{12}$ in the order $A$, $B$, markers. Then:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,topsep=3pt]
+\item $z^A(b)$ and $z^B(b)$ are probability vectors, and each of their entries in the group $A$, respectively $B$, is at least $\frac7{24}$;
+\item $X_A(b)=\frac12z^A(b)+\frac12X_B(b)$ and $X_B(b)=\frac12z^B(b)+\frac12X_A(\Theta_tb)$, and $|\Theta_tb-\hat e|\le t|b-\hat e|$;
+\item every coordinate of $M_tX_A(b)$ is nonnegative, those of the players of $A$ and of their markers are zero, and all others are at least $\frac15$; the same holds for $M_tX_B(b)$ with $B$ in place of $A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $b=\hat e+y$ with $e^\top y=0$ and $|y|\le\frac1{40}$; then $\Theta_tb=\hat e+t\Theta y$ and each coordinate of a vector is at most its Euclidean norm. (i) $\frac13(4b-\Theta_tb)=\hat e+\frac13(4y-t\Theta y)$ has coordinate sum one and coordinates at least $\frac13-\frac5{120}=\frac7{24}$. (ii) Direct computation; the last claim holds because $\Theta$ preserves lengths. (iii) For a law $(a,b',0)$ of single core quitters the values of the players of $A$ are $C(a-2b')$, those of $B$ are $C(b'-2\Theta_t^{-1}a)$, and the value of $A'_j$ is $v_{A_j}-\frac12v_{A_{j+1}}$, of $B'_j$ is $v_{B_j}-\frac12v_{B_{j+1}}$. For $X_A(b)$ the values of $A$ are $\frac13C(2b-2b)=0$, so those of $A'$ are zero too, and the values of $B$ are $\frac13C(b-4\Theta_t^{-1}b)$. Now $C\hat e=\hat e-e$ and $C$ is the identity on $e^\perp$, so $C(b-4\Theta_t^{-1}b)=C(-3\hat e)+(y-4t^{-1}\Theta^{-1}y)=2e+y'$ with $|y'|\le(1+4/t)\frac1{40}\le\frac9{40}$. So the values of $B$ lie in $[\frac13(2-\frac9{40}),\frac13(2+\frac9{40})]$, and those of $B'$ are at least $\frac13\bigl((2-\frac9{40})-\frac12(2+\frac9{40})\bigr)=\frac{53}{240}>\frac15$. For $X_B(b)$ the values of $B$ are $\frac13C(2b-2\Theta_t^{-1}\Theta_tb)=0$, and those of $A$ are $\frac13C(\Theta_tb-4b)=\frac13(2e+y'')$ with $|y''|\le(t+4)\frac1{40}\le\frac18$; the values of $A'$ are at least $\frac13\bigl((2-\frac18)-\frac12(2+\frac18)\bigr)=\frac{13}{48}>\frac15$.
+\end{proof}
+
+\paragraph{The orbit.} Take $t=1$, $b^{(m)}=\Theta^mb_0$ and note $|b_0-\hat e|=\sqrt2/100<\frac1{40}$. The \emph{roles} are numbered $0,1,2,\dots$; role $2m$ is an $A$ role with $b^{(m)}$ and role $2m+1$ a $B$ role with $b^{(m)}$. Let $z_s$ be $z^A(b^{(m)})$ or $z^B(b^{(m)})$ and $X(s)$ be $X_A(b^{(m)})$ or $X_B(b^{(m)})$, and $v(s)=MX(s)$. By Lemma~\ref{lem:roles}(ii), $X(s)=\frac12z_s+\frac12X(s+1)$, so
+\begin{equation}\label{eq:rolerec}
+ v(s)=\tfrac12Mz_s+\tfrac12v(s+1),\qquad v(0)=Mx_*=w_*,
+\end{equation}
+and by Lemma~\ref{lem:roles}(iii), $v(s)\ge0$, with $v_i(s)=0$ for the players $i$ of the group of role $s$ (the \emph{active} group) and their markers. Each $z_s$ charges the three players of the active group, each with probability between $\frac7{24}$ and $1-2\cdot\frac7{24}=\frac5{12}$.
+
+\paragraph{The model.} Fix $\delta\in(0,\frac1{100}]$ and an integer $T\ge1$, and put $\alpha=\delta/(1-\delta)$. For each role $s<T$ there are three \emph{label cues} $(s,j)$, one for each player $j$ of the active group. At a label cue $(s,j)$ only player $j$ may quit, with probability $\delta$. If all wait, then with probability $\alpha$ the next role begins and otherwise the role continues; in both cases the label of the next date is drawn afresh from $z$ of the role of that date. After role $T-1$ comes a single \emph{tail cue}, at which the marker $A'_0$ quits with probability $\delta$ and which is followed by itself. The initial cue is the label cue $(0,j)$ with probability $z_{0,j}$. There are $3T+1$ cues, at every cue at most one player has a positive quit probability, and the game ends with probability one. So $J=0$.
+
+At each date of role $s$ the game ends with probability $\delta$, moves to the next role with probability $(1-\delta)\alpha=\delta$, and stays with probability $1-2\delta$; the player who quits is distributed according to $z_s$. Hence the probability of leaving role $s$ by its end is $\frac12$, and the law of the single quitter at the end of the game is $\sum_{s<T}2^{-s-1}z_s+2^{-T}e_{A'_0}$, while $x_*=\sum_{s<T}2^{-s-1}z_s+2^{-T}X(T)$ by \eqref{eq:rolerec}. Let $\tilde v(s)$ be the value of a fresh date of role $s$ under the prescription, and $\tilde v(T)=Me_{A'_0}$ the value at the tail. Then $\tilde v(s)=\frac12Mz_s+\frac12\tilde v(s+1)$, so
+\begin{equation}\label{eq:truncerr}
+ \tilde v(s)-v(s)=2^{-(T-s)}\bigl(\tilde v(T)-v(T)\bigr),\qquad |\tilde v_i(s)-v_i(s)|\le6\cdot2^{-(T-s)},
+\end{equation}
+because all rewards for quitting alone lie in $[-\frac{18}7,\frac{18}7]$. In particular the initial payoff $\tilde v(0)$ differs from $w_*$ by at most $6\cdot2^{-T}$. The value of the label cue $(s,j)$ is
+\begin{equation}\label{eq:labelvalue}
+ \tilde V(s,j)=\tilde v(s)+\delta\bigl(R(\{j\})-Mz_s\bigr):
+\end{equation}
+indeed $\tilde V(s,j)=\delta R(\{j\})+(1-2\delta)\tilde v(s)+\delta\tilde v(s+1)$, since the label of the next date is fresh, and $\tilde v(s+1)-2\tilde v(s)=-Mz_s$. Its coordinates differ from those of $\tilde v(s)$ by at most $6\delta$.
+
+\paragraph{Regret.} Fix a player $i$ and apply Lemma~\ref{lem:comparison} with $u_i$ the truthful value $\tilde V_i$. At a label cue $(s,j)$ with $j\ne i$, player $i$ is prescribed to wait, so $e^W=0$, and $\Q_i=\delta$; by \eqref{eq:truncerr}, \eqref{eq:labelvalue} and $v_i(s)\ge0$, $e^Q\le7\delta+6\cdot2^{-(T-s)}$. At the label cue $(s,i)$, $i$ belongs to the active group, so $v_i(s)=0$ and $|\tilde V_i(s,i)|\le6\cdot2^{-(T-s)}+6\delta$; here $\Q_i=0$ and the truthful equation gives $\W_i=\tilde V_i(s,i)/(1-\delta)$, so $e^Q\le6\cdot2^{-(T-s)}+6\delta$ and $e^W\le\delta\,\tilde V_i(s,i)^+/(1-\delta)\le12\delta(\delta+2^{-(T-s)})$. At the tail cue, for $i\ne A'_0$, $\Q_i=\delta$, $\tilde V_i=M_{i,A'_0}\ge0$ and $e^W=0$, so $e^Q\le\delta$; for $i=A'_0$ the tail cue is safe, with $\tilde V_i=0$, and no other cue is safe.
+
+Under the strategy of always waiting, every date after the first carries a probability of a quit by an opponent of at least $\frac7{12}\delta$, given the past: the label is fresh, and the chance that it belongs to $i$ is at most $\frac5{12}$; at the tail cue this probability is $\delta$ for $i\ne A'_0$. So the expected number of dates before $\tau$ is at most $1+\frac{12}{7\delta}\le\frac2\delta$. From a date of role $s$, the probability of reaching role $s+1$ before an opponent quits is at most $\alpha$ for the first date plus, for the later dates, $\frac{\alpha}{\frac7{12}\delta+(1-\delta)\alpha}=\frac{12}{19(1-\delta)}$; for $\delta\le\frac1{100}$ the sum is at most $\frac23$. So role $s$ is reached with probability at most $(2/3)^s$ under always waiting, and also under any other strategy of $i$, which can only end the game earlier. Lemma~\ref{lem:comparison} now gives, from any initial label cue,
+\[
+ U_i-\tilde V_i\ \le\ \Bigl(8\delta+6\sum_{s<T}2^{-(T-s)}(\tfrac23)^s\Bigr)+\Bigl(12\delta^2\cdot\frac2\delta+12\delta\sum_{s<T}(\tfrac23)^s\frac2\delta\,2^{-(T-s)}\Bigr)\ \le\ 32\delta+90\,(\tfrac23)^T,
+\]
+using $\sum_{s<T}2^{-(T-s)}(\frac23)^s\le3(\frac23)^T$. Take $\delta=\varepsilon/64$ and the least $T$ with $90(\frac23)^T\le\varepsilon/2$. Then the initial regret is at most $\varepsilon$, the payoff error is at most $6\cdot2^{-T}\le\varepsilon$, $J=0$, and the number of cues is $3T+1\le C\log(1/\varepsilon)$ for $\varepsilon\le\varepsilon_0=\frac{64}{100}$ and a suitable $C$. This proves part~(2).
+
+\subsection{Proof of part (4): finite but unbounded minima}\label{sec:unbounded}
+
+Let $t\in[\frac12,1)$. Choose $N\ge4$ with $\cos(\pi/N)>t$, and let $\mathcal P_N$ be the regular polygon in the plane $\{e^\top b=1\}$ with centre $\hat e$, $N$ vertices and circumradius $\frac1{40}$. Its inradius $\frac1{40}\cos(\pi/N)$ exceeds both $\frac t{40}$ and $|b_0-\hat e|=\sqrt2/100$, so $b_0\in\mathcal P_N$, and $\Theta_t\mathcal P_N\subseteq\mathcal P_N$ because $\Theta_t$ maps the disc of radius $\frac1{40}$ about $\hat e$ into the disc of radius $\frac t{40}$. All points of $\mathcal P_N$ are within $\frac1{40}$ of $\hat e$, so Lemma~\ref{lem:roles} applies to them. Write $\Theta_tg=\sum_{g'}\kappa_{gg'}g'$ and $b_0=\sum_g\nu_gg$ as convex combinations of vertices. A certificate for $G_t$ has, for each vertex $g$, two diffuse states $A(g)$ and $B(g)$ with kill rate $\frac12$, laws $z^A(g)$ and $z^B(g)$, and rows $P_{A(g)}=\mathbf 1_{B(g)}$ and $P_{B(g)}=\sum_{g'}\kappa_{gg'}\mathbf 1_{A(g')}$, and the initial law $\sum_g\nu_g\mathbf 1_{A(g)}$. By Lemma~\ref{lem:roles}(ii) and the linearity of $X_A$, the laws of the single quitter at the end of the macro chain are $X_A(g)$ from $A(g)$ and $X_B(g)$ from $B(g)$, so the values are $M_tX_A(g)$ and $M_tX_B(g)$, and (D) holds by Lemma~\ref{lem:roles}(iii). The terminal law is $\sum_g\nu_gX_A(g)=X_A(b_0)=x_*$ and the payoff $w_t$. By Theorem~\ref{thm:char} there are models with $2N$ cues whose initial regret and payoff error tend to zero; their probability of joint quitting is $O(\delta)$, because all states are diffuse. So $k(t)\le2N<\infty$.
+
+Suppose that $k(t_j)\le K$ along a sequence $t_j\uparrow1$. By Lemma~\ref{lem:polygon} there are points $g^j_1,\dots,g^j_K\in\Delta$ whose convex hull $\mathcal P_j$ contains $b_0$ and satisfies $\Theta_{t_j}\mathcal P_j\subseteq\mathcal P_j$. Pass to a subsequence with $g^j_l\to g_l$ for every $l$, and let $\mathcal P=\conv\{g_1,\dots,g_K\}$. If $x=\sum_l\beta_lg_l\in\mathcal P$, then $x_j=\sum_l\beta_lg^j_l\in\mathcal P_j$, so $\Theta_{t_j}x_j=\sum_l\beta^j_lg^j_l$ for some weights $\beta^j$; along a further subsequence $\beta^j\to\beta'$, and $\Theta x=\lim\Theta_{t_j}x_j=\sum_l\beta'_lg_l\in\mathcal P$. In the same way $b_0\in\mathcal P$. This contradicts Lemma~\ref{lem:noinvariant}. Hence $k(t)\to\infty$ as $t\uparrow1$, which proves part~(4).
+
+\section{Remarks on joint-quitting budgets and other angles}\label{sec:budgets}
+
+The three remarks of this section are not proved in full, and nothing else in the paper uses them.
+
+\begin{remark}[Positive joint budgets; not proved here]\label{rem:positive}
+Theorem~\ref{thm:char} concerns the limit of the terminal laws and therefore only the limiting probability $J(\mu)$ of joint quitting. If $J(\mu)<J_0$, the models of its construction satisfy $J\le J_0$ for small $\delta$, since their terminal laws differ from $\mu$ by $O(\delta)$. When $J(\mu)=J_0>0$, the diffuse cues of the construction add joint quitting of order $\delta$, and the question is whether each model can be modified so that $J\le J_0$ holds exactly. A natural modification lowers the quit probabilities slightly at a reached atom at which two or more players can quit, compensates the lower probability of stopping with the holding rule \eqref{eq:advance} so that the macro chain does not change, and uses continuity in the size of the change. When several players quit for sure at that atom, the change of its guards is not of order $\delta$. We have not written out a proof that the guards remain satisfied up to a vanishing error, and we make no claim.
+\end{remark}
+
+\begin{remark}[Zero joint quitting at every tolerance; outline only]\label{rem:zero}
+If no model of the sequence may have a date at which two players can quit, then every cue that is reached under the prescription has at most one player with a positive quit probability. For this problem the count of Theorem~\ref{thm:char} changes, in outline, as follows: a diffuse state whose law $z_s$ charges $q$ players needs $q$ cues, since after the single quitters of the cues are fixed along a subsequence, distinct quitters of a diffuse component use distinct cues; an atom needs one cue; and dormant states are not needed, because an atom at which one player quits for sure can be followed by itself after all wait: that player cannot gain by waiting forever, and the others cannot prevent the end of the game. Conversely, a diffuse state can be split into label cues with a fresh label at every date, as in Section~\ref{sec:construction}. The regret bound of the label construction is proved in this paper only for the certificate of Section~\ref{sec:construction}; for a general certificate it is not written out. These observations concern the event that two players quit at the same date, not the frequency with which prescribed quit probabilities are positive at the same time.
+\end{remark}
+
+\begin{remark}[Other rotation angles; partly not proved]\label{rem:angles}
+Replace $\Theta$ by an orthogonal matrix that fixes $e$ and rotates $e^\perp$ by an angle $\phi$, and define the game, $\Theta_t$ and the target in the same way. Lemma~\ref{lem:roles} and the construction of Section~\ref{sec:construction} do not use the angle, so part~(2) of Theorem~\ref{thm:rot} holds for every $\phi$. The proof of part~(3) in Appendix~\ref{app:lower} uses the angle only through an inequality $|1-e^{id\phi}|^2\ge c_0^{-d}$ for all $d\ge1$, with some $c_0>1$; for such angles part~(3) holds with a constant that depends on $c_0$. If $\phi$ is a rational multiple of $2\pi$, with $\Theta^d=I$, the orbit of Section~\ref{sec:construction} is periodic, and the $2d$ roles of one period, with the row of the last role leading back to the first, form a certificate with $2d$ diffuse states; so the target is then approached with a bounded number of cues. If $\phi/2\pi$ is irrational but $|1-e^{id\phi}|$ is smaller than every exponential in $d$ along a sequence of integers $d_j$, we expect that the target can be approached with $o(\log(1/\eta_j))$ cues along a sequence of tolerances $\eta_j\to0$, by running the construction with the nearby angle $2\pi m_j/d_j$ and estimating the change of the payoffs; we have not proved this. The dependence of the rate on the arithmetic of the angle is compatible with Theorem~\ref{thm:char}, whose conditions are not uniform in the data of the game.
+\end{remark}
+
+\section{The programs}\label{sec:code}
+
+No proof in this paper depends on a computation: the theorems rest on the written proofs. Four programs check the examples of the paper in exact rational arithmetic; every payoff, quit probability, value and regret is a fraction, and every test is an exact comparison. They are in the folder \texttt{code} of the repository named in Section~\ref{sec:how}, with their saved outputs and the data file \texttt{rotation\_game\_table.json}, and use only the standard library of Python. In the programs the twelve players are numbered $0$ to $11$ in the order $A_0,A_1,A_2,B_0,B_1,B_2,A'_0,A'_1,A'_2,B'_0,B'_1,B'_2$, the rotation $\Theta$ is called \texttt{R}, the number $T$ of roles is called \texttt{H}, the words ``Proposition~2'' in the printed lines and comments refer to the two-player example of Remark~\ref{rem:twoplayer}, and the section numbers~4, 4.1 and~4.3 in them refer to Sections~\ref{sec:rot}, \ref{sec:table} and~\ref{sec:construction} of this paper.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \texttt{check\_rotation\_table.py} builds the table of Section~\ref{sec:table} and checks: $\Theta$ is orthogonal with determinant one and trace $\frac97$; for $d=1,\dots,64$, $3-\tr\Theta^d\ge7^{-d}$ and $7^d(3-\tr\Theta^d)$ is an integer; the core block is invertible; the target $w_*=Mx_*$ has the coordinates stated in Section~\ref{sec:table}; and a consequence of the marker rule (the sum of the rows of the markers of group $A$). Along the orbit $b_0,\Theta b_0,\Theta^2b_0,\dots$ it checks, for $48$ roles, the facts of Lemma~\ref{lem:roles} at the orbit points: the distance to $\hat e$, the laws $z_s$ with entries at least $\frac7{24}$, the recursions of Lemma~\ref{lem:roles}(ii), nonnegative values, and zero values for the active group and its markers. Expected result: two lines beginning with \texttt{PASS}. It does not check Lemma~\ref{lem:roles} for all points of the disc, nor the trace inequality beyond $d=64$, which Lemma~\ref{lem:rotation} proves for all $d$.
+\item \texttt{check\_truncated\_controller.py} builds the model of Section~\ref{sec:construction}, with three label cues per role, a fresh label at every date, quit probability $\delta$ for the player of the label, advance probability $\delta/(1-\delta)$ after all wait, and one tail cue at which $A'_0$ quits with probability $\delta$. Its parameters are not those of the proof: $\delta=\varepsilon/256$ and $T$ the least integer with $(4/5)^T\le\varepsilon/64$. It computes, for every player, the truthful values and the best value of every deviation, backward from the tail, and asserts that the initial regret and the payoff error are below $\varepsilon$ and that the terminal law differs from $x_*$ by exactly $2^{-T}$ in total variation. Expected result, for $\varepsilon=1/1000$: $T=50$, $151$ cues, initial regret below $6.582\cdot10^{-6}$; for $\varepsilon=10^{-6}$: $T=81$, $244$ cues, initial regret below $6.583\cdot10^{-9}$. The printed \texttt{exact\_joint=0} is a constant of the program, true by construction because at most one player can quit at each cue; it is not computed.
+\item \texttt{check\_regret\_independently.py} computes the same quantities by another method. It reads the data file, compares all $4{,}095$ coalition payoff vectors with a table rebuilt from the description of Section~\ref{sec:table}, builds the model as a Markov chain on all $3T+1$ cues for $T=2,3,4,6,50,81$, and computes the terminal law, the probabilities of never ending and of joint quitting (both zero), the payoff error and the initial regret; the best value of each player is found by policy iteration and then checked to be an excessive majorant attained by a stopping rule. Its numbers agree with those of the previous program. It also checks the two-cue equilibrium of Remark~\ref{rem:twoplayer}(i) and, on a grid of sixteenths, the identity of Remark~\ref{rem:twoplayer}(ii) for one cue.
+\item \texttt{check\_dormant\_state\_example.py} checks the arithmetic of Remark~\ref{rem:twoplayer}(i) and (ii). Its second printed line states the conclusion for one cue; the program computes only the values at the limit point. It also checks a variant that is not stated in this paper.
+\end{itemize}
+
+The programs support the facts on the table and the target in Section~\ref{sec:table}, the role margins at the orbit points for $48$ roles, the trace inequality for $d\le64$, and part~(2) of Theorem~\ref{thm:rot} at the two tolerances $10^{-3}$ and $10^{-6}$, with the parameters of the program. Nothing is computed for Theorem~\ref{thm:char}, for Proposition~\ref{prop:offpath}, for parts~(1), (3) and~(4) of Theorem~\ref{thm:rot}, for part~(2) at other tolerances, or for the remarks of Section~\ref{sec:budgets}. The three-player example of Proposition~\ref{prop:offpath} is proved in the text by hand; the programs do not treat it.
+
+\section{What is not claimed}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Theorem~\ref{thm:rot} concerns one table, its one-parameter family $G_t$, and one payoff target with vanishing joint quitting. It says nothing about approximate equilibria of these games with few cues for other payoffs, and nothing about a regret bound without a payoff target.
+\item The prescribed quit probabilities depend only on the current cue of a time-homogeneous finite Markov signal whose transitions do not depend on play, and the quits at a date are independent given the cue. Nothing is shown for prescriptions that use earlier cues or the date, or for private or correlated recommendations.
+\item Deviations may use the whole public history and private randomization, and the proofs use this. Only the regret at the initial date is controlled; nothing is claimed at later dates, and no subgame perfection.
+\item The class of games is restricted by \eqref{eq:neverneg}: never stopping is strictly worse for every player than quitting alone.
+\item Theorem~\ref{thm:char} is an existence condition, for each $k$ an existential condition on real numbers. No algorithm and no bound on the complexity of deciding it are given, and the constants of the construction depend on the certificate.
+\item Proposition~\ref{prop:offpath} shows that the hit probability of some cue must tend to zero for one three-player game and one law; it does not show that a certificate for that law needs a dormant state (for its law and payoff there is one without dormant states, Section~\ref{sec:offpath}), and the two-player example of Remark~\ref{rem:twoplayer} shows only that one cue can be too few.
+\item Part~(1) of Theorem~\ref{thm:rot} needs vanishing joint quitting. The constants of part~(3) are not evaluated. Part~(4) concerns the limiting problem with vanishing joint quitting, and gives no rate at which $k(t)$ grows.
+\item The remarks of Section~\ref{sec:budgets}, on positive and zero joint budgets and on other rotation angles, are not proved in full, and the expectation stated in Remark~\ref{rem:angles} is not proved.
+\item The results of the works discussed in Section~\ref{sec:lit}, including the notes of \hyperlink{cite.gershuni2026pub}{Gershuni} (\hyperlink{cite.gershuni2026pub}{2026b}), \hyperlink{cite.gershuni2026tgt}{Gershuni} (\hyperlink{cite.gershuni2026tgt}{2026c}) and \hyperlink{cite.gershuni2026rot}{Gershuni} (\hyperlink{cite.gershuni2026rot}{2026a}), are quoted and not proved here. The public model is not new, and the use of a rational rotation of infinite order is not new.
+\item The programs check examples and two tolerances only (Section~\ref{sec:code}). The theorems rest on the written proofs, which contain no computer-assisted step.
+\item The results have not yet been peer reviewed.
+\end{itemize}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~\ref{thm:char} and~\ref{thm:rot} and Proposition~\ref{prop:offpath} are proved in the text: Theorem~\ref{thm:char} in Section~\ref{sec:char}, Proposition~\ref{prop:offpath} in Section~\ref{sec:offpath}, parts~(1), (2) and~(4) of Theorem~\ref{thm:rot} in Section~\ref{sec:rot}, and part~(3) in Appendix~\ref{app:lower}, with the resolvent bound of Appendix~\ref{app:resolvent}. The proofs contain no computer-assisted step. The constants of part~(3) are not evaluated, and the constants of the construction of Theorem~\ref{thm:char} depend on the certificate. The numbers stated for the model of Section~\ref{sec:construction} at the tolerances $10^{-3}$ and $10^{-6}$, with the parameters of Section~\ref{sec:code} ($\delta=\varepsilon/256$), are computed in exact rational arithmetic by two programs. The remarks of Section~\ref{sec:budgets} are not proved in full. Quoted and not proved here: the results of the works discussed in Section~\ref{sec:lit}, among them the criterion of \hyperlink{cite.dd46}{Dmitriev and Dynkin} (\hyperlink{cite.dd46}{1946}), of which we prove directly the case we use, and the statements of the notes of \hyperlink{cite.gershuni2026pub}{Gershuni} (\hyperlink{cite.gershuni2026pub}{2026b}), \hyperlink{cite.gershuni2026tgt}{Gershuni} (\hyperlink{cite.gershuni2026tgt}{2026c}) and \hyperlink{cite.gershuni2026rot}{Gershuni} (\hyperlink{cite.gershuni2026rot}{2026a}), whose proofs we have not verified. No proof in this paper uses them, and no proof uses the earlier parts of the series; their relation to the present results is described in Section~\ref{sec:lit}. There is no conjecture; the expectation in Remark~\ref{rem:angles} is marked as not proved.
+
+\textbf{Limits:} The limits are listed in Section~\ref{sec:limits}. In short: the lower bounds concern one table, its one-parameter family and one payoff target with vanishing joint quitting; the signal is an exogenous finite Markov chain and the prescription depends only on its current state; only the initial regret is controlled, in games in which never stopping is worse than quitting alone; the characterization gives no algorithm; the constants of the logarithmic lower bound are not evaluated; the remarks on budgets and other angles are not proved in full; and the programs check examples only.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python and are at \url{https://github.com/tatashbar/quitting-games-public-state-complexity}, in the folder \texttt{code}, with the data file \texttt{rotation\_game\_table.json}. The file \texttt{code/README.md} gives the command of each program, the statement that it supports and the last line that it prints. The saved output of each program is in the folder \texttt{code/outputs}, under the name of the program with the ending \texttt{.txt}. Section~\ref{sec:code} describes what each program checks.\par}
+
+\appendix
+\section{A resolvent bound for substochastic matrices}\label{app:resolvent}
+
+A $q\times q$ matrix $P$ is \emph{substochastic} if its entries are nonnegative and its row sums are at most one. For a subset $W$ of the index set, $P_W$ is the principal submatrix on $W$, and the determinant of the empty matrix is one.
+
+\begin{lemma}[Resolvent bound]\label{lem:resolvent}
+Let $P$ be a substochastic $q\times q$ matrix, let $c_0\ge1$, and let $\zeta\in\C$ with $|\zeta|=1$ satisfy $|1-\zeta^d|^2\ge c_0^{-d}$ for $d=1,\dots,q$. Put $C_0=\log(16c_0)$ and, for $0<\beta<1$, $C_\beta=C_0+\log\frac{2(1+\beta)}{\beta(1-\beta)}$. Then
+\[
+ |\det(I-\zeta P)|\ge e^{-C_0q},\qquad
+ \bigl|(I-\zeta P)^{-1}_{st}\bigr|\le e^{C_\beta q}\,(I-\beta P)^{-1}_{st}\quad\text{for all }s,t.
+\]
+\end{lemma}
+
+The proof uses two identities, which we prove first. A \emph{path} is a finite sequence of indices $x_0,\dots,x_\ell$, of length $\ell$, and its weight at $u\in\C$ is $u^\ell\prod_{m<\ell}P_{x_mx_{m+1}}$. For $s\in W$ let $\phi^W_s(u)$ be the sum of the weights of the \emph{first returns} to $s$ in $W$: paths with $\ell\ge1$, $x_0=x_\ell=s$, and $x_1,\dots,x_{\ell-1}\in W\setminus\{s\}$. Since the weights at $u=1$ are nonnegative and their sum $\phi^W_s(1)$ is the probability that the chain with transition matrix $P_W$, killed when its row mass is missing, returns to $s$, the series converges absolutely and uniformly on $|u|\le1$, $\phi^W_s$ is continuous there, and $|\phi^W_s(u)|\le\phi^W_s(|u|)\le|u|$.
+
+\paragraph{First identity.} For $|u|\le1$ and $s\in W$,
+\begin{equation}\label{eq:schur}
+ \det(I-uP_W)=\bigl(1-\phi^W_s(u)\bigr)\,\det(I-uP_{W\setminus\{s\}}).
+\end{equation}
+For $|u|<1$ the matrix $uP_W$ has spectral radius below one, so $(I-uP_W)^{-1}_{ss}=\sum_\ell u^\ell(P_W^\ell)_{ss}$ is the sum of the weights of all paths in $W$ from $s$ to $s$. Cutting such a path at its visits to $s$ writes it uniquely as a sequence of first returns, so the sum is $\sum_m\phi^W_s(u)^m=1/(1-\phi^W_s(u))$, because $|\phi^W_s(u)|\le|u|<1$. By Cramer's rule the same entry equals $\det(I-uP_{W\setminus\{s\}})/\det(I-uP_W)$, which proves \eqref{eq:schur} for $|u|<1$; both sides are continuous on $|u|\le1$, so it holds there too.
+
+\paragraph{Second identity.} For $|u|<1$, and for $|u|=1$ whenever $\det(I-uP)\ne0$,
+\begin{equation}\label{eq:pathexp}
+ (I-uP)^{-1}_{st}=\sum_\gamma u^{\ell(\gamma)}\Bigl(\prod_{(x,y)\in\gamma}P_{xy}\Bigr)\frac{\det(I-uP_{V\setminus V(\gamma)})}{\det(I-uP)},
+\end{equation}
+where $V$ is the whole index set and $\gamma$ runs over the simple paths from $s$ to $t$ (paths with distinct indices; for $s=t$ only the path of length zero), $\ell(\gamma)$ is the length, $V(\gamma)$ the set of indices of $\gamma$, and the product runs over the steps of $\gamma$. For $|u|<1$ the left side is the sum of the weights of all paths from $s$ to $t$. Given such a path, let $y_0=s$; if $y_j\ne t$ has been defined, let $y_{j+1}$ be the index that follows the last visit of the path to $y_j$. The \emph{skeleton} $y_0,y_1,\dots,y_m=t$ is a simple path, and the path is the concatenation of a path from $y_0$ to $y_0$ in $W_0=V$, the step to $y_1$, a path from $y_1$ to $y_1$ in $W_1=V\setminus\{y_0\}$, and so on, ending with a path from $y_m$ to $y_m$ in $W_m=V\setminus\{y_0,\dots,y_{m-1}\}$; conversely every such concatenation is a path from $s$ to $t$ with this skeleton. The paths from $y_j$ to $y_j$ in $W_j$ have total weight $(I-uP_{W_j})^{-1}_{y_jy_j}=\det(I-uP_{W_{j+1}})/\det(I-uP_{W_j})$ by Cramer's rule, with $W_{m+1}=V\setminus V(\gamma)$. The product of these ratios telescopes, which gives \eqref{eq:pathexp} for $|u|<1$. Both sides are rational functions of $u$ with denominator $\det(I-uP)$ (the left side by the formula of the inverse by cofactors), and they agree on the open unit disc, so they agree wherever $\det(I-uP)\ne0$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:resolvent}]
+\emph{A bound for one factor.} Fix $W$ and $s\in W$. A first return $\omega$ to $s$ in $W$ has a skeleton defined as above, with $t=s$ at the end: $y_0=s$, $y_1=x_1$, and $y_{j+1}$ the index that follows the last visit of $\omega$ before its end to $y_j$, until $y_d=s$. The skeleton $\gamma=(s,y_1,\dots,y_{d-1},s)$ is a cycle with distinct $y_1,\dots,y_{d-1}\in W\setminus\{s\}$, and $d\ge1$ is at most the number $D(\omega)$ of distinct indices of $\omega$. As before, $\omega$ is the step $s\to y_1$, a path from $y_1$ to $y_1$ in $W_1=W\setminus\{s\}$, the step to $y_2$, a path from $y_2$ to $y_2$ in $W_2=W\setminus\{s,y_1\}$, and so on, and the step $y_{d-1}\to s$; every such concatenation is a first return with skeleton $\gamma$. Let $f_j(u)=\phi^{W_j}_{y_j}(u)$ and $r_j=f_j(1)$. If the steps of $\gamma$ have positive weight, then $r_j<1$: the steps of $\gamma$ after $y_j$ lead from $y_j$ to $s\notin W_j$ without returning to $y_j$, with positive probability. The paths from $y_j$ to $y_j$ in $W_j$ are the sequences of first returns, so for $|u|\le1$ the first returns with skeleton $\gamma$ have total weight
+\begin{gather*}
+ \phi_\gamma(u)=u^d\Bigl(\prod_{(x,y)\in\gamma}P_{xy}\Bigr)\prod_{j=1}^{d-1}\frac1{1-f_j(u)},\qquad\text{and}\\
+ \phi_\gamma(\zeta)=w_\gamma\,\zeta^dG_\gamma,\qquad G_\gamma=\prod_{j=1}^{d-1}g_j,\qquad g_j=\frac{1-r_j}{1-f_j(\zeta)},
+\end{gather*}
+where $w_\gamma=\phi_\gamma(1)\ge0$; and $\sum_\gamma w_\gamma=\phi^W_s(1)\le1$, $\phi^W_s(\zeta)=\sum_\gamma\phi_\gamma(\zeta)$. Since $|f_j(\zeta)|\le r_j$, $\operatorname{Re}(1/g_j)=\operatorname{Re}(1-f_j(\zeta))/(1-r_j)\ge1$, so $\operatorname{Re}g_j\ge|g_j|^2$; hence $|g_j|\le1$ and $|1-g_j|^2=1-2\operatorname{Re}g_j+|g_j|^2\le1-|g_j|^2$. In particular $|G_\gamma|\le1$.
+
+We claim that
+\begin{equation}\label{eq:defect}
+ 1-\operatorname{Re}(\zeta^dG_\gamma)\ \ge\ \frac{|1-\zeta^d|^2}{8(d+1)} .
+\end{equation}
+If $|G_\gamma|<\frac12$, the left side exceeds $\frac12$, and $|1-\zeta^d|^2\le4$. If $|G_\gamma|\ge\frac12$, write $1-G_\gamma=\sum_j\bigl(\prod_{i<j}g_i\bigr)(1-g_j)$; by the Cauchy--Schwarz inequality, $1-x\le-\log x$ for $0<x\le1$, and $-\log x\le2(1-x)$ for $\frac12\le x\le1$,
+\[
+ |1-G_\gamma|^2\le(d-1)\sum_j|1-g_j|^2\le(d-1)\sum_j(1-|g_j|^2)\le-2(d-1)\log|G_\gamma|\le4(d-1)(1-|G_\gamma|).
+\]
+Since $|G_\gamma|\le1$, $|1-\zeta^dG_\gamma|^2\le2(1-\operatorname{Re}(\zeta^dG_\gamma))$ and $1-|G_\gamma|\le1-\operatorname{Re}(\zeta^dG_\gamma)$; so
+\[
+ |1-\zeta^d|^2\le2|1-\zeta^dG_\gamma|^2+2|\zeta^d|^2|G_\gamma-1|^2\le\bigl(4+8(d-1)\bigr)\bigl(1-\operatorname{Re}(\zeta^dG_\gamma)\bigr),
+\]
+which gives \eqref{eq:defect}. As $d\le q$, the assumption on $\zeta$ and $8(d+1)\le16^d$ give $1-\operatorname{Re}(\zeta^dG_\gamma)\ge e^{-C_0d}$.
+
+Put $w_\varnothing=1-\sum_\gamma w_\gamma\ge0$. Then
+\[
+ 1-\operatorname{Re}\phi^W_s(\zeta)=w_\varnothing\cdot1+\sum_\gamma w_\gamma\bigl(1-\operatorname{Re}(\zeta^dG_\gamma)\bigr),
+\]
+a mean of numbers in $(0,2]$ with weights summing to one, and by the concavity of the logarithm
+\begin{equation}\label{eq:onefactor}
+ -\log\bigl|1-\phi^W_s(\zeta)\bigr|\le-\log\bigl(1-\operatorname{Re}\phi^W_s(\zeta)\bigr)\le C_0\sum_\gamma w_\gamma\,d(\gamma)\le C_0\sum_\omega w(\omega)\,D(\omega),
+\end{equation}
+where $\omega$ runs over the first returns to $s$ in $W$ and $w(\omega)$ is the weight at $u=1$. In particular $1-\phi^W_s(\zeta)\ne0$.
+
+\emph{The determinant.} Order the indices as $s_1,\dots,s_q$ and let $U_i=\{s_i,\dots,s_q\}$. By \eqref{eq:schur}, $\det(I-\zeta P)=\prod_i\bigl(1-\phi^{U_i}_{s_i}(\zeta)\bigr)$, which is nonzero, and by \eqref{eq:onefactor}
+\[
+ -\log|\det(I-\zeta P)|\le C_0\sum_i\ \sum_{\omega\text{ first return to }s_i\text{ in }U_i}w(\omega)D(\omega).
+\]
+The left side does not depend on the order; take the order uniformly at random and the expectation of the right side. A first return $\omega$ to $s$ in $V$ is a first return to $s$ in the set $U_i$ with $s_i=s$ exactly when $s$ comes before every other index of $\omega$ in the order, which has probability $1/D(\omega)$. Hence the expectation is at most $C_0\sum_s\sum_\omega w(\omega)=C_0\sum_s\phi^V_s(1)\le C_0q$.
+
+\emph{The inverse.} By the bound just proved, \eqref{eq:pathexp} holds at $u=\zeta$ and at $u=\beta$. At $u=\beta$ every term is nonnegative. For every $W$ the eigenvalues of $P_W$ have modulus at most one, so $|\det(I-\zeta P_W)|\le2^{|W|}$, and $\det(I-\beta P_W)$, the product of the numbers $1-\beta\lambda$ over the eigenvalues $\lambda$ of $P_W$, lies between $(1-\beta)^{|W|}$ and $(1+\beta)^{|W|}$, since real eigenvalues give factors in $[1-\beta,1+\beta]$ and conjugate pairs give $|1-\beta\lambda|^2$. With $\ell(\gamma)<q$, the term of $\gamma$ at $\zeta$ has modulus at most $\prod P_{xy}\cdot2^qe^{C_0q}$, and the term at $\beta$ is at least $\prod P_{xy}\cdot\beta^q(1-\beta)^q(1+\beta)^{-q}$. The ratio is at most $e^{C_\beta q}$, and summing over $\gamma$ proves the second bound.
+\end{proof}
+
+\section{Proof of part (3) of Theorem~\ref{thm:rot}}\label{app:lower}
+
+Consider the game $G_*$ and a public model with $k$ cues whose initial regret, payoff error $\|w-w_*\|_\infty$ and probability $J$ of joint quitting are at most $\eta$. We show that $\eta\ge c_1e^{-C_1k}$ for constants $c_1,C_1>0$ that depend only on the table; this gives part (3). Throughout, $K$ denotes constants that depend only on the table and may change from line to line, and $O(\cdot)$ hides such constants. We assume $\eta\le\eta_0$ for a small $\eta_0$ chosen below; otherwise there is nothing to prove.
+
+\paragraph{Step 1: global bounds.} By Lemma~\ref{lem:basic}(a), $\Prm(\mathrm{Never})\le\eta$. Let $x\in\R^{12}$ be the vector of probabilities with which the game ends with a single quitter $j$. Since coalitions of two or more players give payoffs in $\{0,1\}$ and $N=-e$, $\|w-Mx\|_\infty\le J+\Prm(\mathrm{Never})\le2\eta$, so $\|Mx-Mx_*\|_\infty\le3\eta$ and, $M$ being invertible, $x=x_*+O(\eta)$. In particular the probability of ending with a marker quitting alone is $O(\eta)$, and the vector of probabilities of ending with $B_0,B_1,B_2$ quitting alone is $b_0/3+O(\eta)$. Since $R_i(\{i\})=0$, $\Q_i(p)=h_{-i}(p)\ge0$, so $U_i\ge\max\{V_i,0\}$ and $U_i-\Q_i(p(s))\ge V_i(s)^+-h_{-i}(p(s))$. The sum of $\Nv_sp_i(s)h_{-i}(p(s))$ over $s$ is the probability that $i$ quits together with somebody else, at most $J$; so Lemma~\ref{lem:basic}(c) gives
+\begin{equation}\label{eq:occ}
+ \sum_s\Nv_s\,p_i(s)\,V_i(s)^+\le2\eta\qquad\text{for every player }i.
+\end{equation}
+By Lemma~\ref{lem:basic}(b) and $U_i\ge0$, $V_i(s)\ge-\eta/H_s$.
+
+For a cue $s$ let $\beta_s$ be the probability, from a live date with cue $s$, that the game ends with a marker quitting alone, with two or more quitters, or never; by the strong Markov property $\beta_s\le K\eta/H_s$. Let $a(s),b(s)\in\R^3_+$ be the probabilities, from a live date with cue $s$, that the game ends with $A_0,A_1,A_2$, respectively $B_0,B_1,B_2$, quitting alone. Then $e^\top(a(s)+b(s))=1-\beta_s$ and, by the definition of the table,
+\begin{equation}\label{eq:valuesab}
+ \begin{gathered}
+ V_A(s)=C(a(s)-2b(s))+O(\beta_s),\qquad V_B(s)=C(b(s)-2\Theta^{-1}a(s))+O(\beta_s),\\
+ V_{A'_j}(s)=V_{A_j}(s)-\tfrac12V_{A_{j+1}}(s)+O(\beta_s),
+ \end{gathered}
+\end{equation}
+and the same for $B'_j$, where $V_A(s)$ is the vector of the values of $A_0,A_1,A_2$; the error terms are at most $3\beta_s$ in each coordinate.
+
+\paragraph{Step 2: large cues and their types.} Let $m_s=\Nv_sh(p(s))$ be the probability that the game ends at a date with cue $s$. Call $s$ \emph{large} if $m_s\ge\eta^{1/3}$; then $H_s\ge m_s\ge\eta^{1/3}$, so $\beta_s\le K\eta^{2/3}$ and $V_i(s)\ge-\eta^{2/3}$. At a large cue the probability of ending at $s$ with a core player quitting alone is at least $m_s-K\eta\ge m_s/2$ for $\eta\le\eta_0$, so some core player $j$ ends the game alone at $s$ with probability at least $m_s/12$; call such a player an \emph{emitter} of $s$. Since $\Nv_sp_j(s)\ge m_s/12$, \eqref{eq:occ} gives $V_j(s)\le24\eta/m_s\le24\eta^{2/3}$.
+
+Suppose an emitter of $s$ is $A_j$. The marker values are at least $-\eta^{2/3}$, so by \eqref{eq:valuesab} $V_{A_{j+1}}(s)\le2V_{A_j}(s)+K\eta^{2/3}\le K\eta^{2/3}$, and likewise $V_{A_{j+2}}(s)\le K\eta^{2/3}$; with the lower bound, $V_A(s)=O(\eta^{2/3})$. Since $C$ is invertible, \eqref{eq:valuesab} gives $a(s)=2b(s)+O(\eta^{2/3})$, and then $e^\top b(s)=\frac13+O(\eta^{2/3})$. Next, $e^\top C=-2e^\top$ and $e^\top\Theta^{-1}=e^\top$, so the values of the players of $B$ sum to $-2e^\top(b(s)-4b(s))+O(\eta^{2/3})=2+O(\eta^{2/3})$. The marker inequalities $V_{B_l}\ge\frac12V_{B_{l+1}}-K\eta^{2/3}$ give $V_{B_{l+1}}\le2V_{B_l}+K\eta^{2/3}$ and $V_{B_{l+2}}\le4V_{B_l}+K\eta^{2/3}$, so $7V_{B_l}(s)\ge2-K\eta^{2/3}$: every player of $B$ has value at least $\frac27-K\eta^{2/3}\ge\frac17$ at $s$. In the same way, if an emitter of $s$ belongs to $B$, then $V_B(s)=O(\eta^{2/3})$, $\Theta b(s)=2a(s)+O(\eta^{2/3})$, $e^\top a(s)=\frac13+O(\eta^{2/3})$, and every player of $A$ has value at least $\frac17$. For $\eta\le\eta_0$ the two cases exclude each other, and every large cue has an emitter; we say that a large cue has \emph{type $A$} or \emph{type $B$} accordingly, and write $\mathcal L_A$ and $\mathcal L_B$ for the sets of large cues of each type.
+
+If $s\in \mathcal L_A$ and $j\in B$, then $V_j(s)\ge\frac17$, so by \eqref{eq:occ} the probability that $j$ ends the game alone at a cue of $\mathcal L_A$ is at most $14\eta$; the same holds with $A$ and $B$ exchanged. Call \emph{bad} the following ways for the game to end: at a cue that is not large; with a player of $B$ quitting alone at a cue of $\mathcal L_A$, or a player of $A$ at a cue of $\mathcal L_B$; with a marker quitting alone; with two or more quitters; or never. Their total probability is
+\begin{equation}\label{eq:badtotal}
+ D\le k\eta^{1/3}+84\eta+K\eta .
+\end{equation}
+Let $D_s$ be the probability of a bad end from a live date with cue $s$. If $\tau$ is a stopping time, the probability that the date $\tau$ is live and is followed by a bad end is $\E[D_{s_\tau};\tau\text{ live}]$, and it is at most $D$.
+
+\paragraph{Step 3: the return kernel.} For $s\in \mathcal L_A$, start from a live date with cue $s$, let $\sigma_1$ be the first later live date with a cue in $\mathcal L_B$ and $\sigma_2$ the first live date after $\sigma_1$ with a cue in $\mathcal L_A$. Let $\varphi_{st}$ be the probability that $\sigma_1$ is a live date with cue $t\in \mathcal L_B$; for $t\in \mathcal L_B$ let $\psi_{tu}$ be the probability that, from a live date with cue $t$, the first later live date with a cue in $\mathcal L_A$ has cue $u$; and let $\Gamma=\varphi\psi$, a substochastic matrix on $\mathcal L_A$. A player of $B$ who quits alone before $\sigma_1$ does so at a cue that is not large or is in $\mathcal L_A$, which is a bad end; so, by the strong Markov property, $b(s)=\sum_t\varphi_{st}b(t)+O(D_s)$, and in the same way $a(t)=\sum_u\psi_{tu}a(u)+O(D_t)$ for $t\in \mathcal L_B$. With the type relations of Step 2, the orthogonality of $\Theta$, and $\sum_t\varphi_{st}D_t\le D_s$ (bad ends after $\sigma_1$ are bad ends from $s$),
+\[
+ \Theta b(s)=\sum_t\varphi_{st}\Theta b(t)+O(D_s)=2\sum_t\varphi_{st}a(t)+O(D_s+\eta^{2/3})=4\sum_u\Gamma_{su}b(u)+O(D_s+\eta^{2/3}).
+\]
+Taking coordinate sums, with $e^\top\Theta=e^\top$ and $e^\top b(u)=\frac13+O(\eta^{2/3})$ for $u\in \mathcal L_A$, gives $\bigl|4\sum_u\Gamma_{su}-1\bigr|\le K(D_s+\eta^{2/3})$.
+
+\paragraph{Step 4: a stochastic matrix and a residual.} For $s\in \mathcal L_A$ let $x_s=3(I-\Pi)b(s)$, a vector of the plane $e^\perp$ of length at most $3$. Since $\Theta$ commutes with $\Pi$,
+\[
+ \Theta x_s=4\sum_u\Gamma_{su}x_u+O(D_s+\eta^{2/3}).
+\]
+Add a state $\partial$ with $x_\partial=0$. Let $\kappa_s=\max\{1,4\sum_u\Gamma_{su}\}$ and define a stochastic matrix $\hat P$ on $\mathcal L_A\cup\{\partial\}$ by $\hat P_{su}=4\Gamma_{su}/\kappa_s$ for $s,u\in \mathcal L_A$, $\hat P_{s\partial}=1-\sum_u\hat P_{su}$, and $\hat P_{\partial\partial}=1$. Since $\kappa_s-1\le K(D_s+\eta^{2/3})$, the residual $y=\Theta x-\hat Px$ satisfies
+\begin{equation}\label{eq:residual}
+ |y_s|\le K(D_s+\eta^{2/3})\quad(s\in \mathcal L_A),\qquad y_\partial=0.
+\end{equation}
+The matrix $\hat P$ is an auxiliary object of the proof; it has $|\mathcal L_A|+1\le k+1$ states.
+
+\paragraph{Step 5: the initial point.} Let $\sigma_0$ be the first live date with a large cue, and $\hat\nu_s$ the probability that $\sigma_0$ exists and has cue $s$. The game ends before $\sigma_0$ only at cues that are not large, or never, so with probability at most $D$, and payoffs lie in $[-\frac{18}7,\frac{18}7]$. The values of the players of $A$ in $w$ are at most $\eta$, those at cues of $\mathcal L_A$ are at least $-\eta^{2/3}$ and those at cues of $\mathcal L_B$ at least $\frac17$; hence
+\[
+ \tfrac37\,\hat\nu(\mathcal L_B)-3\eta^{2/3}\le\sum_{j}\sum_{s\text{ large}}\hat\nu_sV_{A_j}(s)\le3\eta+9D,
+\]
+and $\hat\nu(\mathcal L_B)\le K(D+\eta^{2/3})$. The probabilities of ending with $B_0,B_1,B_2$ quitting alone are $b_0/3+O(\eta)$ by Step 1, and also $\sum_{s\text{ large}}\hat\nu_sb(s)+O(D)$. So $\sum_{s\in \mathcal L_A}\hat\nu_sb(s)=b_0/3+O(D+\eta^{2/3})$, and applying $3(I-\Pi)$,
+\begin{equation}\label{eq:initialpoint}
+ \sum_{s\in \mathcal L_A}\hat\nu_sx_s=b_0-\hat e+O(D+\eta^{2/3}),\qquad|b_0-\hat e|=\tfrac{\sqrt2}{100}.
+\end{equation}
+
+\paragraph{Step 6: the resolvent bound.} Identify the plane $e^\perp$ isometrically with $\C$ so that $\Theta$ acts as multiplication by $\lambda=e^{i\varphi}$ of Lemma~\ref{lem:rotation}. Then $x$ and $y$ are complex vectors on $\mathcal L_A\cup\{\partial\}$ with $(\lambda I-\hat P)x=y$. Put $\zeta=\bar\lambda$; by Lemma~\ref{lem:rotation}, $|1-\zeta^d|^2=|1-\lambda^d|^2\ge7^{-d}$ for all $d\ge1$. By Lemma~\ref{lem:resolvent} with $c_0=7$ and $q=|\mathcal L_A|+1$, $I-\zeta\hat P$ is invertible, $x=\zeta(I-\zeta\hat P)^{-1}y$, and with $\beta=\frac18$
+\[
+ \Bigl|\sum_s\hat\nu_sx_s\Bigr|\le e^{C_\beta(k+1)}\sum_{s,t}\hat\nu_s\,(I-\beta\hat P)^{-1}_{st}\,|y_t|.
+\]
+Since $y_\partial=0$ and $\partial$ is absorbing, only paths inside $\mathcal L_A$ contribute, and there $\beta\hat P_{su}=\frac12\Gamma_{su}/\kappa_s\le\frac12\Gamma_{su}$. So the right-hand sum is at most $\sum_{j\ge0}2^{-j}\sum_t(\hat\nu\Gamma^j)_t|y_t|$. Now $(\hat\nu\Gamma^j)_t$ is the probability that the $j$-th alternating return to $\mathcal L_A$ after $\sigma_0$ (the date $\sigma_0$ itself for $j=0$, then the dates $\sigma_2$ iterated) is a live date with cue $t$; these are stopping times, so by Step 2 $\sum_t(\hat\nu\Gamma^j)_tD_t\le D$, and $\sum_t(\hat\nu\Gamma^j)_t\le1$. With \eqref{eq:residual},
+\[
+ \Bigl|\sum_s\hat\nu_sx_s\Bigr|\le e^{C_\beta(k+1)}\sum_{j\ge0}2^{-j}K(D+\eta^{2/3})=2Ke^{C_\beta(k+1)}(D+\eta^{2/3}).
+\]
+Combining with \eqref{eq:initialpoint} and \eqref{eq:badtotal},
+\[
+ \tfrac{\sqrt2}{100}\le K\,e^{C_\beta(k+1)}\bigl(k\eta^{1/3}+\eta^{2/3}+\eta\bigr)\le K\,e^{(C_\beta+1)(k+1)}\eta^{1/3}.
+\]
+Hence $\log(1/\eta)\le K(k+1)$, which for $\eta\le\eta_0$ small gives $k\ge c\log(1/\eta)$. This proves part (3) of Theorem~\ref{thm:rot}. The constants $\eta_0$, $K$, $c_1$ and $C_1$ come from the norm of $M^{-1}$ and from the numbers above; we have not evaluated them.
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{akrs24}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock Absorption paths and equilibria in quitting games.
+\newblock \emph{Mathematical Programming}, 203\penalty0 (1--2):\penalty0
+  735--762, 2024.
+\newblock \doi{10.1007/s10107-022-01807-6}.
+
+\bibitem{akrs26}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock The {APS} approach for undiscounted quitting games.
+\newblock \emph{International Journal of Game Theory}, 55\penalty0 (1), article
+  19, 2026.
+\newblock \doi{10.1007/s00182-026-00982-6}.
+
+\bibitem{atashbar2026a}
+T. Atashbar.
+\newblock A finite certificate for exact-equilibrium nonexistence in cyclic
+  quitting games.
+\newblock Part~1 of this series, 2026a.
+\newblock \url{https://github.com/tatashbar/quitting-games-nonexistence-certificate}.
+\newblock \doi{10.5281/zenodo.25037246}.
+
+\bibitem{atashbar2026b}
+T. Atashbar.
+\newblock Logarithmic-period approximation in tournament quitting games.
+\newblock Part~2 of this series, 2026b.
+\newblock \url{https://github.com/tatashbar/tournament-quitting-games-logarithmic-period}.
+\newblock \doi{10.5281/zenodo.25039623}.
+
+\bibitem{atashbar2026c}
+T. Atashbar.
+\newblock Game 201/2: Exact nonexistence and the unattained zero-regret infimum.
+\newblock Part~3 of this series, 2026c.
+\newblock \url{https://github.com/tatashbar/quitting-game-201-2-exact-nonexistence}.
+\newblock \doi{10.5281/zenodo.25059070}.
+
+\bibitem{atashbar2026d}
+T. Atashbar.
+\newblock Robust nonattainment of {Nash} equilibrium in a four-player quitting game.
+\newblock Part~4 of this series, 2026d.
+\newblock \url{https://github.com/tatashbar/quitting-game-robust-nonattainment}.
+\newblock \doi{10.5281/zenodo.25067942}.
+
+\bibitem{atashbar2026e}
+T. Atashbar.
+\newblock Exact nonexistence and logarithmic periods in forked quitting games.
+\newblock Part~5 of this series, 2026e.
+\newblock \url{https://github.com/tatashbar/quitting-games-forked-nonexistence}.
+\newblock \doi{10.5281/zenodo.25072200}.
+
+\bibitem{dd46}
+N. Dmitriev and E. Dynkin.
+\newblock On characteristic roots of stochastic matrices.
+\newblock \emph{Izvestiya Akademii Nauk SSSR, Seriya Matematicheskaya},
+  10\penalty0 (2):\penalty0 167--184, 1946.
+\newblock In Russian. English translation in \emph{American Mathematical Society
+  Translations, Series~2}, 140:57--77, 1988, \doi{10.1090/trans2/140/04}.
+
+\bibitem{gershuni2026rot}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/formalized/FIN4_BALLISTIC_NORMALIZED_FLOW_OMEGA_CHAIN_AND_SELECTED_CHAIN_NO_GO.md}
+  at commit 61bf457, 2 October 2026a, with the Lean file
+  \nolinkurl{MathUE/Topology/ThreeFourFifthsRotation.lean} (first commit 94ab5cb,
+  28 August 2026).
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026pub}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/notes/CODEX_EMMY_BOX__OBJECTIVES_AND_GLOBAL_SELECTION.md},
+  Section~13, at commit 16121a7, 11 October 2026b.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026tgt}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/notes/ASTRA_CONSENSUS_PAYOFF__COMMON_PUBLIC_AND_PRIVATE_TARGETS_ON_SINGLETON_MATRICES.md}
+  at commit e4619e8, 29 November 2026c.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{hin2025}
+K.~A. Hansen, R. Ibsen-Jensen, and A. Neyman.
+\newblock Stochastic games with limited public memory.
+\newblock Preprint, 2025.
+\newblock arXiv:2505.02623.
+
+\bibitem{sst26}
+R.~S. Simon, E. Solan, and G. Tomkowicz.
+\newblock Multiplayer stopping games with a conditionally atomless filtration.
+\newblock Preprint, 2026.
+\newblock arXiv:2611.07184.
+
+\bibitem{ss20}
+E. Solan and O.~N. Solan.
+\newblock Quitting games and linear complementarity problems.
+\newblock \emph{Mathematics of Operations Research}, 45\penalty0 (2):\penalty0
+  434--454, 2020.
+\newblock \doi{10.1287/moor.2019.0996}.
+
+\bibitem{ss21}
+E. Solan and O.~N. Solan.
+\newblock Sunspot equilibrium in positive recursive general quitting games.
+\newblock \emph{International Journal of Game Theory}, 50\penalty0
+  (4):\penalty0 891--909, 2021.
+\newblock \doi{10.1007/s00182-021-00773-1}.
+
+\bibitem{sv01}
+E. Solan and N. Vieille.
+\newblock Quitting games.
+\newblock \emph{Mathematics of Operations Research}, 26\penalty0 (2):\penalty0
+  265--285, 2001.
+\newblock \doi{10.1287/moor.26.2.265.10549}.
+
+\bibitem{sv02corr}
+E. Solan and N. Vieille.
+\newblock Correlated equilibrium in stochastic games.
+\newblock \emph{Games and Economic Behavior}, 38\penalty0 (2):\penalty0
+  362--399, 2002.
+\newblock \doi{10.1006/game.2001.0887}.
+
+\bibitem{sv02}
+E. Solan and N. Vieille.
+\newblock Quitting games -- {An} example.
+\newblock \emph{International Journal of Game Theory}, 31\penalty0
+  (3):\penalty0 365--381, 2003.
+\newblock \doi{10.1007/s001820200125}.
+
+\bibitem{sv02pub}
+E. Solan and R.~V. Vohra.
+\newblock Correlated equilibrium payoffs and public signalling in absorbing
+  games.
+\newblock \emph{International Journal of Game Theory}, 31\penalty0
+  (1):\penalty0 91--121, 2002.
+\newblock \doi{10.1007/s001820200109}.
+
+\bibitem{vg2026}
+B.~F. Verbeken and V. Ginis.
+\newblock A proof of the {Karpelevi\v{c}} theorem via invariant polygons.
+\newblock Preprint, 2026.
+\newblock arXiv:2609.26058.
+
+\end{thebibliography}
+
+\end{document}
